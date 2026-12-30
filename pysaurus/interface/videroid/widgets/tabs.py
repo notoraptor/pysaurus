@@ -13,15 +13,15 @@ selected extension changes).
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 import videre
 from videre.widgets.widget import Widget
 
 
 class Tabs(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_builders", "_holder", "_active")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_active", "_builders", "_holder")
 
     def __init__(
         self, tabs: list[tuple[str, Callable[[], Widget]]], *, fill: bool = False

@@ -13,7 +13,7 @@ Bytes = bytes | bytearray
 
 
 class NumpyMiniature:
-    __slots__ = "r", "g", "b", "width", "height", "identifier"
+    __slots__ = "b", "g", "height", "identifier", "r", "width"
 
     def __init__(
         self, r: Bytes, g: Bytes, b: Bytes, width: int, height: int, identifier
@@ -27,7 +27,7 @@ class NumpyMiniature:
 
 
 class Miniature(AbstractMatrix):
-    __slots__ = ("identifier", "r", "g", "b", "i", "video_id")
+    __slots__ = ("b", "g", "i", "identifier", "r", "video_id")
 
     def __init__(self, red, green, blue, width, height, identifier=None):
         # type: (Bytes, Bytes, Bytes, int, int, Any) -> None

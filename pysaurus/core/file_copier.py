@@ -9,14 +9,14 @@ from pysaurus.core.notifying import DEFAULT_NOTIFIER, Notifier
 
 class FileCopier:
     __slots__ = (
-        "cancel",
-        "src",
-        "dst",
         "buffer_size",
+        "cancel",
+        "dst",
         "notifier",
-        "total",
         "notify_end",
+        "src",
         "terminated",
+        "total",
     )
 
     def __init__(
@@ -82,17 +82,19 @@ class FileCopier:
             self.copy_file, self.total, "bytes", expectation=FileSize(self.total)
         )
         try:
-            with open(self.src.path, "rb") as in_file:
-                with open(self.dst.path, "wb") as out_file:
-                    size = 0
-                    while not self.cancel:
-                        buffer = in_file.read(self.buffer_size)
-                        if not buffer:
-                            break
-                        size += out_file.write(buffer)
-                        self.notifier.progress(
-                            self.copy_file, size, self.total, title=str(FileSize(size))
-                        )
+            with (
+                open(self.src.path, "rb") as in_file,
+                open(self.dst.path, "wb") as out_file,
+            ):
+                size = 0
+                while not self.cancel:
+                    buffer = in_file.read(self.buffer_size)
+                    if not buffer:
+                        break
+                    size += out_file.write(buffer)
+                    self.notifier.progress(
+                        self.copy_file, size, self.total, title=str(FileSize(size))
+                    )
             if self.cancel:
                 self.dst.delete()
             else:

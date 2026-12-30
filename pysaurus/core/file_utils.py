@@ -1,4 +1,4 @@
-from typing import Iterable
+from collections.abc import Iterable
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.core.functions import generate_temporary_file

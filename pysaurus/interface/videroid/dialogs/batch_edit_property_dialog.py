@@ -10,23 +10,23 @@ videre gaps worked around: no Table (G1) → three `Column`s in a `Row`; no Spin
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import videre
 from videre.widgets.widget import Widget
 
 
 class BatchEditPropertyDialog(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = (
-        "_prop",
         "_counts",
         "_current",
+        "_editor",
+        "_error",
+        "_holder",
+        "_prop",
         "_to_add",
         "_to_remove",
-        "_editor",
-        "_holder",
-        "_error",
     )
 
     def __init__(self, prop, nb_videos: int, values_and_counts):

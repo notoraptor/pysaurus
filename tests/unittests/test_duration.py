@@ -216,9 +216,9 @@ class TestDurationComparison:
         d3 = Duration(2_000_000)
 
         assert d1 == d2
-        assert not d1 == d3
+        assert (d1 == d3) is False
         assert d1 != d3
-        assert not d1 != d2
+        assert (d1 != d2) is False
 
     def test_less_than(self):
         d1 = Duration(1_000_000)
@@ -226,7 +226,7 @@ class TestDurationComparison:
 
         assert d1 < d2
         assert not d2 < d1
-        assert not d1 < d1
+        assert not d1 < d1  # noqa: PLR0124
 
     def test_greater_than(self):
         d1 = Duration(1_000_000)
@@ -234,7 +234,7 @@ class TestDurationComparison:
 
         assert d2 > d1
         assert not d1 > d2
-        assert not d1 > d1
+        assert not d1 > d1  # noqa: PLR0124
 
     def test_less_equal(self):
         d1 = Duration(1_000_000)

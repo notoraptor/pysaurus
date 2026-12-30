@@ -1,6 +1,6 @@
 import inspect
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 from wip.adnoide.adnoide import Protein
 from wip.adnoide.mutation import Individual
@@ -20,7 +20,7 @@ class Survival:
 
 
 class NaturalSelection:
-    __slots__ = ("_inputs", "_outputs", "_nb_args")
+    __slots__ = ("_inputs", "_nb_args", "_outputs")
 
     def __init__(self, inputs: Sequence, outputs: Sequence[float]):
         assert len(inputs) == len(outputs)

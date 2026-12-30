@@ -1,5 +1,6 @@
 import sys
-from typing import Callable, TypeVar
+from collections.abc import Callable
+from typing import TypeVar
 
 from pysaurus.core.datestring import Date
 from pysaurus.core.job_notifications import AbstractNotifier
@@ -11,11 +12,11 @@ ManagerType = Callable[[N], None]
 
 class Notifier(AbstractNotifier):
     __slots__ = (
-        "__managers",
         "__default_manager",
         "__default_manager_policy",
         "__log_path",
         "__log_written",
+        "__managers",
         "__out",
     )
 

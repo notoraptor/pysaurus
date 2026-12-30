@@ -1,4 +1,4 @@
-from typing import Callable
+from collections.abc import Callable
 
 import pyperclip
 import videre
@@ -16,7 +16,7 @@ LIGHT_GREY = videre.parse_color((240, 240, 240))
 
 
 class DialogRenameVideo(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("entry",)
 
     def __init__(self, video: VideoPattern) -> None:
@@ -36,14 +36,14 @@ class DialogRenameVideo(videre.Column):
 
 
 class VideoView(videre.Container):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = (
-        "_video",
-        "_menu",
-        "_text_path",
-        "_label_title",
         "_hold_file_title",
+        "_label_title",
+        "_menu",
         "_similarity",
+        "_text_path",
+        "_video",
     )
     __BACKGROUND_EVEN__ = videre.parse_color((240, 240, 240))
 

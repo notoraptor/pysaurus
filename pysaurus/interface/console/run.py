@@ -112,7 +112,7 @@ def _repl(api):
             else:
                 print("\n\\exit")
                 break
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             traceback.print_tb(exc.__traceback__, file=sys.stdout)
             print(r"\exception", type(exc).__name__, exc)
         print()
@@ -353,7 +353,7 @@ class BenchmarkAPI:
                 modified_files.append((key, changed))
 
         # In DB but not on disk
-        disk_set = set(str(f) for f in all_files)
+        disk_set = {str(f) for f in all_files}
         not_on_disk = [fn for fn in db_videos if fn not in disk_set]
 
         print(f"In DB: {len(db_videos)} video(s)")

@@ -5,7 +5,7 @@ Each ProcessPage creates its own NotificationCollector to handle
 notifications independently, avoiding state conflicts between operations.
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPalette
@@ -344,7 +344,7 @@ class ProcessPage(QWidget):
             self.jobs_layout.removeWidget(widget)
             widget.deleteLater()
 
-    def add_log_entry(self, text: str, bold: bool = False, color: str = None):
+    def add_log_entry(self, text: str, bold: bool = False, color: str | None = None):
         """Add an entry to the activity log."""
         if not text:
             return

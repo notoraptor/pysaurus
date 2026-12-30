@@ -3,8 +3,8 @@ import logging
 import subprocess
 import threading
 from abc import abstractmethod
+from collections.abc import Sequence
 from types import FunctionType
-from typing import Sequence
 
 import filedial
 import pyperclip
@@ -40,11 +40,11 @@ process = Runnable("_launch")
 
 class GuiAPI(FeatureAPI):
     __slots__ = (
-        "launched_thread",
-        "copy_work",
-        "server",
         "_closed",
         "_last_scan_result",
+        "copy_work",
+        "launched_thread",
+        "server",
     )
 
     def __init__(self):

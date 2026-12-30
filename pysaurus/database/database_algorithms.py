@@ -9,8 +9,9 @@ This class contains algorithms that:
 
 import logging
 import tempfile
+from collections.abc import Collection, Container, Sequence
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Collection, Container, NamedTuple, Sequence
+from typing import TYPE_CHECKING, NamedTuple
 
 from pysaurus.application import exceptions
 from pysaurus.core import notifications
@@ -88,7 +89,7 @@ class DatabaseAlgorithms:
         Args:
             db: An AbstractDatabase instance
         """
-        self.db: "AbstractDatabase" = db
+        self.db: AbstractDatabase = db
 
     @property
     def notifier(self):
@@ -470,7 +471,9 @@ class DatabaseAlgorithms:
                 fields.append("date_entry_opened")
             if fields:
                 self.db._notify_fields_modified(fields)
-            props = report.properties + ([title_prop] if report.titles else [])
+            props = report.properties + (
+                [title_prop] if report.titles and title_prop else []
+            )
             if props:
                 self.db._notify_fields_modified(props, is_property=True)
         return report
@@ -528,9 +531,7 @@ class DatabaseAlgorithms:
         assert self.db.get_prop_types(name=to_name, with_type=str)
 
         # Local import: database_operations imports DatabaseAlgorithms too (circular).
-        from pysaurus.database.database_operations import (  # noqa: PLC0415
-            DatabaseOperations,
-        )
+        from pysaurus.database.database_operations import DatabaseOperations  # noqa: PLC0415
 
         ops = DatabaseOperations(self.db)
 
@@ -570,9 +571,7 @@ class DatabaseAlgorithms:
     ) -> bool:
         """Replace property values across all videos."""
         # Local import: database_operations imports DatabaseAlgorithms too (circular).
-        from pysaurus.database.database_operations import (  # noqa: PLC0415
-            DatabaseOperations,
-        )
+        from pysaurus.database.database_operations import DatabaseOperations  # noqa: PLC0415
 
         ops = DatabaseOperations(self.db)
 
@@ -592,9 +591,7 @@ class DatabaseAlgorithms:
     def fill_property_with_terms(self, prop_name: str, only_empty=False) -> None:
         """Fill property with video terms extracted from filenames."""
         # Local import: database_operations imports DatabaseAlgorithms too (circular).
-        from pysaurus.database.database_operations import (  # noqa: PLC0415
-            DatabaseOperations,
-        )
+        from pysaurus.database.database_operations import DatabaseOperations  # noqa: PLC0415
 
         ops = DatabaseOperations(self.db)
 

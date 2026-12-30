@@ -1,9 +1,10 @@
 import functools
 import locale
 from abc import abstractmethod
+from collections.abc import Iterable
 from io import StringIO
 from itertools import chain
-from typing import Any, Iterable
+from typing import Any
 
 
 class StringPrinter:
@@ -116,7 +117,7 @@ class Text:
 
 
 class AbstractMatrix:
-    __slots__ = "width", "height"
+    __slots__ = "height", "width"
 
     def __init__(self, width: int, height: int):
         self.width = width
@@ -182,7 +183,7 @@ class Runnable:
 
 
 class Selector:
-    __slots__ = ("_to_exclude", "_selection")
+    __slots__ = ("_selection", "_to_exclude")
 
     def __init__(self, exclude: bool, selection: set[Any]):
         self._to_exclude = exclude

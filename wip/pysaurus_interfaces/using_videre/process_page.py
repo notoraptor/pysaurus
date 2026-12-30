@@ -1,5 +1,5 @@
 # ruff: noqa: F811
-from typing import Callable
+from collections.abc import Callable
 
 import videre
 from ovld import OvldMC
@@ -16,8 +16,8 @@ def _on_end(callback, end_notification):
 
 
 class ProcessPage(videre.Column, metaclass=OvldMC):
-    __wprops__ = {}
-    __slots__ = ("title", "callback", "text", "header", "view", "n_collector")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("callback", "header", "n_collector", "text", "title", "view")
 
     def __init__(self, title: str, callback: Callable[[End], None] | None = None):
         self.title = title

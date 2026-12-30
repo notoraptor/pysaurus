@@ -92,7 +92,7 @@ class AbsolutePath(os.PathLike[str]):
         return self.standard_path
 
     def __repr__(self):
-        return f"AbsolutePath({repr(self.standard_path)})"
+        return f"AbsolutePath({self.standard_path!r})"
 
     def __hash__(self):
         return hash(self.standard_path)
@@ -195,9 +195,9 @@ class AbsolutePath(os.PathLike[str]):
     def open(self) -> Self:
         """Open path with default OS program."""
         if System.is_linux():
-            subprocess.run(["xdg-open", self.__path])
+            subprocess.run(["xdg-open", self.__path], check=False)
         elif System.is_mac():
-            subprocess.run(["open", self.__path])
+            subprocess.run(["open", self.__path], check=False)
         elif System.is_windows():
             if self.__path.startswith(WIN_PREFIX):
                 path = self.best_path

@@ -1,7 +1,8 @@
 import inspect
 import os
+from collections.abc import Callable, Iterable, Sized
 from multiprocessing import Pool
-from typing import Any, Callable, Iterable, Sized
+from typing import Any
 
 from pysaurus.core.job_notifications import AbstractNotifier
 
@@ -10,7 +11,7 @@ USABLE_CPU_COUNT = max(1, CPU_COUNT - 2)
 
 
 class _Unpacker:
-    __slots__ = ("function", "__name__")
+    __slots__ = ("__name__", "function")
 
     def __init__(self, function):
         self.function = function
@@ -21,7 +22,7 @@ class _Unpacker:
 
 
 class _NotifiedFunction:
-    __slots__ = ("function", "notifier", "__name__")
+    __slots__ = ("__name__", "function", "notifier")
 
     def __init__(self, function: Callable, notifier: AbstractNotifier):
         self.function = function

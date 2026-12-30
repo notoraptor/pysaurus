@@ -30,24 +30,30 @@ _NEW_COLUMNS = (
     ("sample_aspect_ratio_num", "INTEGER NOT NULL DEFAULT 1"),
     (
         "_unsquished_width",
-        "INTEGER GENERATED ALWAYS AS ("
-        "IIF("
-        "sample_aspect_ratio_num > 0 AND sample_aspect_ratio_den > 0, "
-        "(width * sample_aspect_ratio_num + sample_aspect_ratio_den / 2)"
-        " / sample_aspect_ratio_den, "
-        "width"
-        ")"
-        ") VIRTUAL",
+        (
+            "INTEGER GENERATED ALWAYS AS ("
+            "IIF("
+            "sample_aspect_ratio_num > 0 AND sample_aspect_ratio_den > 0, "
+            "(width * sample_aspect_ratio_num + sample_aspect_ratio_den / 2)"
+            " / sample_aspect_ratio_den, "
+            "width"
+            ")"
+            ") VIRTUAL"
+        ),
     ),
     (
         "display_width",
-        "INTEGER GENERATED ALWAYS AS "
-        "(IIF(rotation % 180 = 0, _unsquished_width, height)) VIRTUAL",
+        (
+            "INTEGER GENERATED ALWAYS AS "
+            "(IIF(rotation % 180 = 0, _unsquished_width, height)) VIRTUAL"
+        ),
     ),
     (
         "display_height",
-        "INTEGER GENERATED ALWAYS AS "
-        "(IIF(rotation % 180 = 0, height, _unsquished_width)) VIRTUAL",
+        (
+            "INTEGER GENERATED ALWAYS AS "
+            "(IIF(rotation % 180 = 0, height, _unsquished_width)) VIRTUAL"
+        ),
     ),
 )
 

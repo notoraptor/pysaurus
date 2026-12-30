@@ -761,18 +761,20 @@ class VideosPage(Page):
         if self._selection_menu is None:
             return
         check = "☑" if self._show_only_selected else "☐"
+
+        def edit_handler(prop):
+            def handler():
+                self._edit_property_for_selection(prop)
+
+            return handler
+
         actions = [
             (f"{check} Show only selected", self._toggle_show_only_selected),
             ("Toggle watched on selection", self._selection_toggle_watched),
             ("Delete selection from database", self._delete_selected),
         ]
         for prop in self.context.get_prop_types():
-            actions.append(
-                (
-                    f"Edit property: {prop.name}",
-                    lambda p=prop: self._edit_property_for_selection(p),
-                )
-            )
+            actions.append((f"Edit property: {prop.name}", edit_handler(prop)))
         self._selection_menu.actions = actions
 
     def _toggle_show_only_selected(self) -> None:

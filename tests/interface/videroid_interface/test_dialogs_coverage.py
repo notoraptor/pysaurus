@@ -38,39 +38,39 @@ def _batch(prop_kwargs, values=None):
 
 class TestBatchEditEditors:
     def test_enum_editor_selection_promotes(self):
-        d = _batch(dict(enumeration=["x", "y"]))
+        d = _batch({"enumeration": ["x", "y"]})
         assert isinstance(d._editor, videre.Dropdown)
         d._editor.index = 1  # pick "y" from the enum dropdown
         d._on_add_new(None)
         assert d.get_changes()[0] == ["y"]  # the chosen enum value is staged
 
     def test_bool_editor_reads_true(self):
-        d = _batch(dict(type="bool"))
+        d = _batch({"type": "bool"})
         assert isinstance(d._editor, videre.Dropdown)
         d._on_add_new(None)  # default selection "true" -> True
         assert d.get_changes()[0] == [True]
 
     def test_int_valid_value(self):
-        d = _batch(dict(type="int", multiple=True))
+        d = _batch({"type": "int", "multiple": True})
         d._editor.value = "42"
         d._on_add_new(None)
         assert d.get_changes()[0] == [42]
 
     def test_float_valid_value(self):
-        d = _batch(dict(type="float", multiple=True))
+        d = _batch({"type": "float", "multiple": True})
         d._editor.value = "1.5"
         d._on_add_new(None)
         assert d.get_changes()[0] == [1.5]
 
     def test_int_invalid_value_sets_error(self):
-        d = _batch(dict(type="int"))
+        d = _batch({"type": "int"})
         d._editor.value = "abc"
         d._on_add_new(None)
         assert d.get_changes() == ([], [])
         assert d._error.text
 
     def test_empty_value_ignored(self):
-        d = _batch(dict(multiple=True))
+        d = _batch({"multiple": True})
         d._editor.value = "   "
         d._on_add_new(None)
         assert d.get_changes()[0] == []
@@ -78,19 +78,19 @@ class TestBatchEditEditors:
 
 class TestBatchEditTransitions:
     def test_restore_after_remove(self):
-        d = _batch(dict(multiple=True), [["a", 1]])
+        d = _batch({"multiple": True}, [["a", 1]])
         d._remove(_evt(data="a"))
         d._restore(_evt(data="a"))
         assert d.get_changes() == ([], [])
 
     def test_cancel_add(self):
-        d = _batch(dict(multiple=True), [["a", 1]])
+        d = _batch({"multiple": True}, [["a", 1]])
         d._add_existing(_evt(data="a"))
         d._cancel_add(_evt(data="a"))
         assert d.get_changes()[0] == []
 
     def test_promote_removed_value_restores_it(self):
-        d = _batch(dict(multiple=True), [["a", 1]])
+        d = _batch({"multiple": True}, [["a", 1]])
         d._remove(_evt(data="a"))  # "a" moved to 'To remove'
         d._editor.value = "a"
         d._on_add_new(None)  # re-typing restores it to current (== kyuti)...
@@ -98,18 +98,18 @@ class TestBatchEditTransitions:
         assert "a" in d._current
 
     def test_restore_all(self):
-        d = _batch(dict(multiple=True), [["a", 1], ["b", 1]])
+        d = _batch({"multiple": True}, [["a", 1], ["b", 1]])
         d._remove_all(None)
         d._restore_all(None)
         assert d.get_changes()[1] == []
 
     def test_add_all(self):
-        d = _batch(dict(multiple=True), [["a", 1], ["b", 1]])
+        d = _batch({"multiple": True}, [["a", 1], ["b", 1]])
         d._add_all(None)
         assert set(d.get_changes()[0]) == {"a", "b"}
 
     def test_cancel_all(self):
-        d = _batch(dict(multiple=True), [["a", 1]])
+        d = _batch({"multiple": True}, [["a", 1]])
         d._add_existing(_evt(data="a"))
         d._cancel_all(None)
         assert d.get_changes()[0] == []

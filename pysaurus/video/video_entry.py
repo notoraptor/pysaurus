@@ -1,5 +1,6 @@
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
-from typing import Any, Sequence
+from typing import Any
 
 from pysaurus.video.video_runtime_info import VideoRuntimeInfo
 

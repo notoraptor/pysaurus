@@ -12,7 +12,8 @@ later phases add the action methods (open/create/delete/edit/...).
 
 import logging
 import os
-from typing import TYPE_CHECKING, Callable, cast
+from collections.abc import Callable
+from typing import TYPE_CHECKING, cast
 
 from searchexp.errors import ExpressionError
 
@@ -37,7 +38,7 @@ class _VideroidAPI(GuiAPI):
     handling happens on the loop thread.
     """
 
-    __slots__ = ("_sink", "_exception_callback")
+    __slots__ = ("_exception_callback", "_sink")
 
     def __init__(self):
         super().__init__()
@@ -64,7 +65,7 @@ class _VideroidAPI(GuiAPI):
         def wrapper():
             try:
                 function(*args, **kwargs)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 if self._exception_callback is not None:
                     self._exception_callback(exc)
 
@@ -436,7 +437,7 @@ class VideroidContext:
             send2trash(str_paths)
         except OSError:
             pass
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             catastrophic = f"{type(exc).__name__}: {exc}"
         ok = 0
         errors: list[tuple[str, str]] = []

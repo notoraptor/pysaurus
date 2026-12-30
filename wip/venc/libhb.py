@@ -73,7 +73,7 @@ def _load_dll(dll_path: str):
 class LibHB:
     """High-level wrapper around libhb for scan + preset job generation."""
 
-    def __init__(self, dll_path: str = None):
+    def __init__(self, dll_path: str | None = None):
         if dll_path is None:
             dll_path = _find_hb_dll()
         if dll_path is None:

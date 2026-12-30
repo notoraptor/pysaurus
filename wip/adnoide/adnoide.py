@@ -4,7 +4,8 @@ import operator
 import random
 import sys
 from abc import ABC, abstractmethod
-from typing import Any, Self, Sequence
+from collections.abc import Sequence
+from typing import Any, Self
 
 from pysaurus.core.classes import StringPrinter
 from wip.adnoide.dna_errors import (
@@ -88,7 +89,7 @@ TYPE_TO_FOOD_TYPE = {bool: Bool, int: Int, float: Float, object: Anything}
 
 
 class AbstractFunction(ABC):
-    __slots__ = ("name", "unique_id", "input_types", "output_type")
+    __slots__ = ("input_types", "name", "output_type", "unique_id")
 
     def __init__(
         self,
@@ -268,7 +269,7 @@ class FeedNode(AbstractFunctionNode):
 
 
 class Protein:
-    __slots__ = ("node", "nb_inputs", "gene")
+    __slots__ = ("gene", "nb_inputs", "node")
 
     def __init__(self, node: AbstractFunctionNode, nb_inputs: int, gene: Sequence[int]):
         node.expect_type()
@@ -281,7 +282,7 @@ class Protein:
         return (
             1
             if isinstance(node, FeedNode)
-            else sum((cls._count_feeds(c) for c in node.input_nodes))
+            else sum(cls._count_feeds(c) for c in node.input_nodes)
         )
 
     def __hash__(self):
@@ -383,9 +384,9 @@ CODONS: list[int] = sorted(CODON_TO_FUNCTION)
 
 
 class Life:
-    __slots__ = ("rng", "min_length", "max_length", "seed")
+    __slots__ = ("max_length", "min_length", "rng", "seed")
 
-    def __init__(self, seed: int = None, min_length=2, max_length=20):
+    def __init__(self, seed: int | None = None, min_length=2, max_length=20):
         if seed is None:
             seed = random.randrange(sys.maxsize)
         assert 0 <= min_length <= max_length
@@ -431,7 +432,7 @@ class Gene(AbstractGene, AbstractLimitedCursor[int]):
 
 
 class RandomGene(AbstractGene):
-    __slots__ = ("_sequence", "_gen")
+    __slots__ = ("_gen", "_sequence")
     _sequence: list[int]
 
     def __init__(self, generator: Life):

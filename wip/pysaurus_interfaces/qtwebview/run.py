@@ -1,4 +1,3 @@
-# ruff: noqa: E402
 import logging
 import sys
 
@@ -46,7 +45,7 @@ class Api(GuiAPI):
         def wrapper():
             try:
                 function(*args, **kwargs)
-            except Exception as exception:
+            except Exception as exception:  # noqa: BLE001
                 # Use Qt interface to call Qt slot `Interface.throw`
                 # in main thread with raised exception as argument.
                 QMetaObject.invokeMethod(

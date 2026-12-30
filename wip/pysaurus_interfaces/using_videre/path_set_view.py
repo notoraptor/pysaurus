@@ -1,4 +1,4 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 import videre
 
@@ -8,8 +8,8 @@ from pysaurus.core.absolute_path import AbsolutePath
 class PathSetView(videre.Container):
     _background_color = videre.parse_color((128, 128, 128, 32))
     _border = videre.Border.all(1, videre.Colors.lightgray)
-    __wprops__ = {}
-    __slots__ = ("_paths", "_input", "_message", "_paths_view")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_input", "_message", "_paths", "_paths_view")
 
     def __init__(self, paths: Sequence[AbsolutePath] = (), title="Path set", **kwargs):
         title = title or "Path set"

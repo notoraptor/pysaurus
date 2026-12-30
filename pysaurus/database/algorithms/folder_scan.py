@@ -30,9 +30,9 @@ import logging
 import os
 import threading
 import time
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Iterable
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.core.constants import VIDEO_SUPPORTED_EXTENSIONS
@@ -64,7 +64,7 @@ class FolderScanResult:
 
 
 class FolderScanProgress(Notification):
-    __slots__ = ("folders_done", "folders_discovered", "files_found")
+    __slots__ = ("files_found", "folders_discovered", "folders_done")
 
     def __init__(self, folders_done: int, folders_discovered: int, files_found: int):
         self.folders_done = folders_done
@@ -87,7 +87,7 @@ class FolderScanner:
     ``follow_links`` walks into directory links, with a cycle check.
     """
 
-    __slots__ = ("folders", "indexed", "extensions", "follow_links", "notifier")
+    __slots__ = ("extensions", "folders", "follow_links", "indexed", "notifier")
     PROGRESS_INTERVAL_S = 0.2
     COUNTER_BATCH = 50
 
@@ -292,7 +292,7 @@ class FolderScanner:
 
 
 class _ScanCounters:
-    __slots__ = ("_lock", "folders_done", "folders_discovered", "files_found")
+    __slots__ = ("_lock", "files_found", "folders_discovered", "folders_done")
 
     def __init__(self, initial_discovered: int):
         self._lock = threading.Lock()

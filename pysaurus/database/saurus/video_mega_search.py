@@ -1,4 +1,4 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 from pysaurus.database.saurus.pysaurus_connection import PysaurusConnection
 from pysaurus.database.saurus.sql_utils import SQLWhereBuilder
@@ -39,10 +39,7 @@ def _needs_thumbnail_join(include: Sequence[str] | None, where: dict | None) -> 
     if set(include) & _THUMBNAIL_FIELDS:
         return True
     # Check if where clause references thumbnail fields
-    if where:
-        if "with_thumbnails" in where or "without_thumbnails" in where:
-            return True
-    return False
+    return bool(where and ("with_thumbnails" in where or "without_thumbnails" in where))
 
 
 def video_mega_exists(db: PysaurusConnection, *, where: dict | None = None) -> bool:

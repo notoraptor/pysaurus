@@ -249,7 +249,7 @@ def main():
                 f"  Done: {format_size(src_size)} -> {format_size(dst_size)} ({ratio:.0f}%)"
             )
             success += 1
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"  [ERROR] {e}")
             if output_path.exists():
                 output_path.unlink()
@@ -417,8 +417,7 @@ def _run_with_progress(cmd, total_duration):
     stderr_lines = []
 
     def _read_stderr():
-        for line in process.stderr:
-            stderr_lines.append(line)
+        stderr_lines.extend(process.stderr)
 
     t = threading.Thread(target=_read_stderr, daemon=True)
     t.start()
@@ -473,7 +472,10 @@ def _compute_target_size(src_w, src_h):
 def probe_video(ffmpeg, input_path):
     """Probe video file using ffmpeg -i to extract stream info."""
     r = subprocess.run(
-        [ffmpeg, "-i", str(input_path), "-hide_banner"], capture_output=True, text=True
+        [ffmpeg, "-i", str(input_path), "-hide_banner"],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     stderr = r.stderr
 
@@ -507,7 +509,9 @@ def probe_video(ffmpeg, input_path):
         fps = float(fps_match.group(1))
 
     # Interlaced: "top first" or "bottom first" in video stream line
-    is_interlaced = bool(re.search(r"top first|bottom first", video_line, re.I))
+    is_interlaced = bool(
+        re.search(r"top first|bottom first", video_line, re.IGNORECASE)
+    )
 
     # Audio stream
     audio_match = re.search(r"Stream.*Audio:\s*(\w+)", stderr)
@@ -558,6 +562,7 @@ def is_encoder_available(ffmpeg, codec_name):
             ],
             capture_output=True,
             timeout=10,
+            check=False,
         )
         return r.returncode == 0
     except (subprocess.TimeoutExpired, FileNotFoundError):

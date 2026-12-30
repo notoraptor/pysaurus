@@ -1,5 +1,5 @@
 import sqlite3
-from typing import Iterable
+from collections.abc import Iterable
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.core.classes import StringedTuple
@@ -70,12 +70,12 @@ FORMATTED_VIDEO_TABLE_FIELDS = ", ".join(
 
 class SQLVideoWrapper(VideoPattern):
     __slots__ = (
-        "data",
         "_audio_languages",
-        "_subtitle_languages",
         "_errors",
-        "_properties",
         "_moves",
+        "_properties",
+        "_subtitle_languages",
+        "data",
     )
 
     def __init__(

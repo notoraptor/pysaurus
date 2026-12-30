@@ -54,5 +54,5 @@ def migrate(db: Skullite) -> None:
         try:
             with db.connect() as connection:
                 connection.modify(sql)
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass  # Column already exists or table doesn't have old column

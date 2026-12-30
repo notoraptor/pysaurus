@@ -605,7 +605,7 @@ class TestVlcAndConcat:
         app, window, page = vp
         _setup_multiple_prop(app, page)
         _stack_group(page, "x")  # activate the classifier path
-        monkeypatch.setattr(app.context, "get_prop_types", lambda: [])
+        monkeypatch.setattr(app.context, "get_prop_types", list)
         page._classifier_concatenate(None)
         assert window.has_fancybox()  # the "no string property" alert
 
@@ -822,7 +822,7 @@ class TestGeneralizeTitle:
         monkeypatch.setattr(
             type(app.window), "alert", lambda self, msg, title="": alerts.append(msg)
         )
-        monkeypatch.setattr(page.context, "get_prop_types", lambda: [])
+        monkeypatch.setattr(page.context, "get_prop_types", list)
         page.video_generalize_title(_video(app), "file_title")
         assert alerts and "No string" in alerts[0]
 

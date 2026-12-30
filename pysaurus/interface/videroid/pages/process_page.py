@@ -16,7 +16,7 @@ Reference: kyuti/pages/process_page.py. videre gaps: no circular spinner
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 import videre
 from videre.widgets.widget import Widget

@@ -245,7 +245,7 @@ class MultipleValuesWidget(QWidget):
 
     def _update_enum_styles(self):
         """Color checkboxes when their state differs from initial."""
-        initial_set = set(str(v) for v in self._initial_values)
+        initial_set = {str(v) for v in self._initial_values}
         for key, cb in self.checkboxes.items():
             modified = self.track_changes and cb.isChecked() != (key in initial_set)
             cb.setStyleSheet(

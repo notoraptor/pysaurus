@@ -1,6 +1,7 @@
 import inspect
 from abc import ABC, ABCMeta, abstractmethod
-from typing import Any, Self, Sequence, Type
+from collections.abc import Sequence
+from typing import Any, ClassVar, Self
 
 from pysaurus.core.classes import StringPrinter
 from wip.adnoide.adnoide import Life, Protein
@@ -8,7 +9,7 @@ from wip.adnoide.dna_errors import DNAError, ProteinArgsError
 
 
 class _AbstractSizeable[T](ABC):
-    __slots__ = ("life", "min", "max")
+    __slots__ = ("life", "max", "min")
 
     def __init__(self, life: Life, a: int, b: int):
         self.life = life
@@ -68,10 +69,10 @@ class CodonList(_AbstractSizeable[list[int]]):
 
 
 class MutationEvent:
-    __slots__ = ("type", "parameters", "output")
+    __slots__ = ("output", "parameters", "type")
 
     def __init__(
-        self, mutation_type: Type["Mutation"], parameters: dict, output: Sequence[int]
+        self, mutation_type: type["Mutation"], parameters: dict, output: Sequence[int]
     ):
         self.type = mutation_type
         self.parameters = parameters
@@ -118,9 +119,9 @@ class MutationMeta(ABCMeta):
 
 
 class Mutation(metaclass=MutationMeta):
-    __slots__ = ("life", "gene", "props")
+    __slots__ = ("gene", "life", "props")
 
-    __mutprops__: dict[str, Type[_AbstractSizeable]]
+    __mutprops__: dict[str, type[_AbstractSizeable]]
 
     def __init__(self, life: Life, gene: Sequence[int]):
         self.life = life
@@ -232,7 +233,12 @@ class Individual:
 class Mutagenesis:
     __slots__ = ("life",)
 
-    MUTATIONS: list[Type[Mutation]] = [Substitution, Insertion, Deletion, Duplication]
+    MUTATIONS: ClassVar[list[type[Mutation]]] = [
+        Substitution,
+        Insertion,
+        Deletion,
+        Duplication,
+    ]
 
     def __init__(self, life: Life):
         self.life = life

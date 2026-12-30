@@ -1,4 +1,5 @@
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.core.classes import StringPrinter, ToDict
@@ -114,7 +115,7 @@ class ProfilingStart(Notification):
 
 
 class ProfilingEnd(Notification):
-    __slots__ = "name", "time", "inline"
+    __slots__ = "inline", "name", "time"
 
     def __init__(self, name, duration, *, inline=False):
         self.name = name

@@ -1,4 +1,4 @@
-from typing import Iterable
+from collections.abc import Iterable
 
 
 class EnumerationError(Exception):
@@ -14,7 +14,7 @@ class EnumerationValueError(EnumerationError):
 
 
 class Enumeration:
-    __slots__ = "values", "type"
+    __slots__ = "type", "values"
 
     def __init__(self, enum_values: Iterable[bool | int | float | str]) -> None:
         self.values = set(enum_values)
@@ -27,7 +27,7 @@ class Enumeration:
         if self.type not in (bool, int, float, str):
             raise EnumerationTypeError(self.type)
 
-    def __call__(self, value: bool | int | float | str) -> bool | int | float | str:
+    def __call__(self, value: bool | float | str) -> bool | int | float | str:
         if value not in self.values:
             raise EnumerationValueError(self, value)
         return value

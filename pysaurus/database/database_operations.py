@@ -9,7 +9,8 @@ subclasses (like PysaurusCollection) to override them with optimized implementat
 """
 
 from collections import Counter
-from typing import TYPE_CHECKING, Collection
+from collections.abc import Collection
+from typing import TYPE_CHECKING
 
 from send2trash import send2trash
 
@@ -42,7 +43,7 @@ class DatabaseOperations:
         Args:
             db: An AbstractDatabase instance
         """
-        self.db: "AbstractDatabase" = db
+        self.db: AbstractDatabase = db
 
     def set_folders(self, folders) -> None:
         """Set database folders, saving if they changed.

@@ -4,7 +4,7 @@ from pysaurus.database.saurus.sql_video_wrapper import F
 
 
 class VideoFieldQueryParser:
-    __slots__ = ("video_prefix", "thumb_prefix")
+    __slots__ = ("thumb_prefix", "video_prefix")
 
     def __init__(self, video_prefix="v", thumb_prefix=""):
         self.video_prefix = video_prefix

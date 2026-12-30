@@ -349,7 +349,7 @@ class TestBatchEditDialogCreation:
         dialog = BatchEditDialog([1], all_prop_types, mock_context)
         qtbot.addWidget(dialog)
 
-        for name, (checkbox, widget) in dialog._property_widgets.items():
+        for checkbox, widget in dialog._property_widgets.values():
             assert not checkbox.isChecked()
             assert not widget.isEnabled()
 

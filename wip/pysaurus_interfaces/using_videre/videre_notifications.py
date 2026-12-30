@@ -14,7 +14,7 @@ class RequestedHomePage(PageNotification):
 
 
 class VideoSelected(Notification):
-    __slots__ = ("video_id", "selected")
+    __slots__ = ("selected", "video_id")
 
     def __init__(self, video_id: int, selected: bool):
         self.video_id = video_id

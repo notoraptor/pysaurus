@@ -10,7 +10,7 @@ Each entry has inline action buttons (left of text).
 Bottom of each column has bulk action buttons.
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -413,9 +413,7 @@ class BatchEditPropertyDialog(QDialog):
                 value = self.value_input.currentData()
                 if value is None:
                     return
-            elif isinstance(self.value_input, QSpinBox):
-                value = self.value_input.value()
-            elif isinstance(self.value_input, QDoubleSpinBox):
+            elif isinstance(self.value_input, (QSpinBox, QDoubleSpinBox)):
                 value = self.value_input.value()
             else:
                 text = self.value_input.text().strip()

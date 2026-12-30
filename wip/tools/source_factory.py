@@ -1,4 +1,4 @@
-from typing import Self
+from typing import ClassVar, Self
 
 
 class _Source(list):
@@ -6,7 +6,7 @@ class _Source(list):
         super().__init__()
         self.__seen = set()
 
-    def _append(self, flag: str, mutually_exclusive: list = None):
+    def _append(self, flag: str, mutually_exclusive: list | None = None):
         if mutually_exclusive is not None:
             for unexpected in mutually_exclusive:
                 if unexpected in self.__seen:
@@ -18,7 +18,7 @@ class _Source(list):
         self.__seen.add(flag)
         self.append(flag)
 
-    MUTUALLY_EXCLUSIVE = {
+    MUTUALLY_EXCLUSIVE: ClassVar[dict] = {
         "discarded": ["allowed"],
         "allowed": ["discarded"],
         "readable": ["unreadable"],

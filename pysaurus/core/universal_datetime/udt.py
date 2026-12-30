@@ -357,16 +357,16 @@ class UDT:
     """Universal datetime in Proleptic Gregorian calendar, supporting negative years"""
 
     __slots__ = (
-        "__y",
-        "__m",
         "__d",
         "__h",
         "__i",
+        "__jdn",
+        "__m",
         "__s",
         "__u",
-        "__z",
-        "__jdn",
         "__utc",
+        "__y",
+        "__z",
     )
 
     def __init__(

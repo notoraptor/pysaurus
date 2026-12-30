@@ -1,5 +1,6 @@
+from collections.abc import Iterable, Sequence
 from copy import deepcopy
-from typing import Any, Iterable, Self, Sequence
+from typing import Any, Self
 
 
 def sql_placeholders(count: int) -> str:
@@ -7,7 +8,7 @@ def sql_placeholders(count: int) -> str:
 
 
 class FieldQuery:
-    __slots__ = ("table", "field", "values")
+    __slots__ = ("field", "table", "values")
 
     def __init__(self, field: str, values: Sequence, prefix=""):
         if not values:
@@ -31,7 +32,7 @@ class FieldQuery:
 
 
 class SQLWhereBuilder:
-    __slots__ = ("_where", "_parameters", "_condition")
+    __slots__ = ("_condition", "_parameters", "_where")
 
     def __init__(self, *, use_or=False):
         self._where = []
@@ -84,7 +85,7 @@ class SQLWhereBuilder:
 
 
 class TableDef:
-    __slots__ = ("name", "alias")
+    __slots__ = ("alias", "name")
 
     def __init__(self, name: str, alias: str):
         self.name = name
@@ -100,7 +101,7 @@ class TableDef:
 
 
 class JoinDef:
-    __slots__ = ("join_table", "main_table", "main_field", "join_field", "left_join")
+    __slots__ = ("join_field", "join_table", "left_join", "main_field", "main_table")
 
     def __init__(
         self,
@@ -128,7 +129,7 @@ class JoinDef:
 
 
 class OrderField:
-    __slots__ = ("table", "field", "reverse")
+    __slots__ = ("field", "reverse", "table")
 
     def __init__(self, table: TableDef, field: str, reverse=False):
         self.table = table
@@ -144,12 +145,12 @@ class OrderField:
 class QueryMaker:
     __slots__ = (
         "_fields",
-        "_main_table",
         "_jointures",
-        "where",
+        "_main_table",
         "_order",
         "limit",
         "offset",
+        "where",
     )
 
     def __init__(self, table_name: str, table_alias: str):

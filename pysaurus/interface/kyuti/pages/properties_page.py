@@ -613,7 +613,7 @@ class PropertiesPage(QWidget):
                 say("Success"),
                 say("Property '{name}' created successfully.", name=name),
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             QMessageBox.warning(
                 self, say("Error"), say("Failed to create property: {error}", error=e)
             )
@@ -643,7 +643,7 @@ class PropertiesPage(QWidget):
                 say("Success"),
                 say("Property renamed to '{new_name}'.", new_name=new_name),
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             QMessageBox.warning(
                 self, say("Error"), say("Failed to rename property: {error}", error=e)
             )
@@ -665,7 +665,7 @@ class PropertiesPage(QWidget):
         if reply == QMessageBox.StandardButton.Yes:
             try:
                 self.ctx.delete_prop_type(name)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self,
                     say("Error"),
@@ -702,7 +702,7 @@ class PropertiesPage(QWidget):
                         target=target,
                     ),
                 )
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self,
                     say("Error"),
@@ -744,7 +744,7 @@ class PropertiesPage(QWidget):
                             target_name=target_prop.name,
                         ),
                     )
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001
                     QMessageBox.warning(
                         self,
                         say("Error"),
@@ -788,7 +788,7 @@ class PropertiesPage(QWidget):
                                 name=prop_type.name,
                             ),
                         )
-                    except Exception as e:
+                    except Exception as e:  # noqa: BLE001
                         QMessageBox.warning(
                             self,
                             say("Error"),

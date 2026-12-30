@@ -1,4 +1,5 @@
-from typing import Collection, Sequence, cast
+from collections.abc import Collection, Sequence
+from typing import cast
 
 from pysaurus.application import exceptions
 from pysaurus.application.exceptions import InvalidPropertyDefinition
@@ -27,13 +28,13 @@ OPEN_DOMAIN_PROP_TYPES = frozenset({"str", "int", "float"})
 
 class PropType:
     __slots__ = (
-        "name",
-        "type",
-        "multiple",
+        "_enum_set",
         "default",
         "enumeration",
+        "multiple",
+        "name",
         "property_id",
-        "_enum_set",
+        "type",
     )
 
     def __init__(
@@ -185,8 +186,8 @@ class PropType:
             f"({self.name}, "
             f"{self.type}, "
             f"multiple={self.multiple}, "
-            f"default={repr(self.default)}, "
-            f"enumeration={repr(self.enumeration)})"
+            f"default={self.default!r}, "
+            f"enumeration={self.enumeration!r})"
         )
 
     __repr__ = __str__

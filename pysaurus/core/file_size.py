@@ -1,4 +1,5 @@
 import math
+from typing import ClassVar
 
 
 class FileSize:
@@ -7,12 +8,12 @@ class FileSize:
     MEGA_BYTES = KILO_BYTES * KILO_BYTES
     GIGA_BYTES = KILO_BYTES * MEGA_BYTES
     TERA_BYTES = KILO_BYTES * GIGA_BYTES
-    BASES = [BYTES, KILO_BYTES, MEGA_BYTES, GIGA_BYTES, TERA_BYTES]
-    NAMES = ["b", "KiB", "MiB", "GiB", "TiB"]
+    BASES: ClassVar[list[int]] = [BYTES, KILO_BYTES, MEGA_BYTES, GIGA_BYTES, TERA_BYTES]
+    NAMES: ClassVar[list[str]] = ["b", "KiB", "MiB", "GiB", "TiB"]
 
-    __slots__ = ("__raw", "__neg", "__size", "__base")
+    __slots__ = ("__base", "__neg", "__raw", "__size")
 
-    def __init__(self, size: int | float):
+    def __init__(self, size: float):
         raw = size
         neg = size < 0
         size = abs(size)

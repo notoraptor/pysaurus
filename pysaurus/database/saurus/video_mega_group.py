@@ -1,4 +1,5 @@
-from typing import Any, Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any
 
 from searchexp import ExpressionParser
 
@@ -38,16 +39,21 @@ from pysaurus.video.video_features import VideoFeatures
 from pysaurus.video.video_search_context import VideoSearchContext
 from pysaurus.video.video_sorting import VideoSorting
 
+# Read-only default view parameters, shared by every caller that does not
+# pass its own (no code mutates them -- verified across database/ and dbview/).
+_DEFAULT_GROUPING = GroupDef()
+_DEFAULT_SEARCH = SearchDef()
+
 
 def _build_view_where(
     sql_db: PysaurusConnection,
     *,
     sources: Sequence[list[str]] = (),
     source_expression: str | None = None,
-    grouping: GroupDef = GroupDef(),
+    grouping: GroupDef = _DEFAULT_GROUPING,
     classifier: Sequence[str] = (),
     group=0,
-    search: SearchDef = SearchDef(),
+    search: SearchDef = _DEFAULT_SEARCH,
 ) -> tuple[QueryMaker, "LookupArray[GroupCount]", Any]:
     """Build a QueryMaker selecting video_id, WHERE populated for the given
     sources/grouping/classifier/search view parameters.
@@ -177,10 +183,10 @@ def video_mega_group(
     *,
     sources: Sequence[list[str]] = (),
     source_expression: str | None = None,
-    grouping: GroupDef = GroupDef(),
+    grouping: GroupDef = _DEFAULT_GROUPING,
     classifier: Sequence[str] = (),
     group=0,
-    search: SearchDef = SearchDef(),
+    search: SearchDef = _DEFAULT_SEARCH,
     sorting: Sequence[str] = (),
     selector: Selector | None = None,
     page_size: int | None = None,
@@ -228,10 +234,10 @@ def video_mega_ids(
     *,
     sources: Sequence[list[str]] = (),
     source_expression: str | None = None,
-    grouping: GroupDef = GroupDef(),
+    grouping: GroupDef = _DEFAULT_GROUPING,
     classifier: Sequence[str] = (),
     group=0,
-    search: SearchDef = SearchDef(),
+    search: SearchDef = _DEFAULT_SEARCH,
     selector: Selector | None = None,
 ) -> list[int]:
     """Return every video_id matching the given view and selector.
@@ -264,10 +270,10 @@ def video_mega_position(
     *,
     sources: Sequence[list[str]] = (),
     source_expression: str | None = None,
-    grouping: GroupDef = GroupDef(),
+    grouping: GroupDef = _DEFAULT_GROUPING,
     classifier: Sequence[str] = (),
     group=0,
-    search: SearchDef = SearchDef(),
+    search: SearchDef = _DEFAULT_SEARCH,
     sorting: Sequence[str] = (),
     selector: Selector | None = None,
     field: str,

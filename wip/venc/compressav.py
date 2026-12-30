@@ -211,7 +211,7 @@ def main():
                 f"  Done: {format_size(src_size)} -> {format_size(dst_size)} ({ratio:.0f}%)"
             )
             success += 1
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"  [ERROR] {e}")
             if output_path.exists():
                 output_path.unlink()
@@ -415,7 +415,7 @@ def _should_deinterlace(in_stream, mode):
     try:
         fo = str(in_stream.codec_context.field_order).lower()
         return fo not in ("progressive", "unknown", "")
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
 
 
@@ -500,7 +500,7 @@ def is_encoder_available(codec_name: str) -> bool:
                 out.mux(pkt)
             out.close()
             return True
-        except Exception:
+        except Exception:  # noqa: BLE001, S112
             continue
     return False
 

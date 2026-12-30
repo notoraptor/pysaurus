@@ -209,7 +209,7 @@ class TestMoveValuesDialog:
         target_names = {p.name for p in dialog._targets}
         assert "mdst" in target_names and "msrc" not in target_names
         dialog._selected.add("x")
-        values, target, concat = dialog.get_result()
+        values, _target, concat = dialog.get_result()
         assert values == ["x"] and concat is False
 
 

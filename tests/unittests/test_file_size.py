@@ -68,9 +68,9 @@ class TestFileSizeComparison:
         fs3 = FileSize(2048)
 
         assert fs1 == fs2
-        assert not (fs1 == fs3)
+        assert (fs1 == fs3) is False
         assert fs1 != fs3
-        assert not (fs1 != fs2)
+        assert (fs1 != fs2) is False
 
     def test_less_than(self):
         fs1 = FileSize(1024)
@@ -78,7 +78,7 @@ class TestFileSizeComparison:
 
         assert fs1 < fs2
         assert not (fs2 < fs1)
-        assert not (fs1 < fs1)
+        assert not (fs1 < fs1)  # noqa: PLR0124
 
     def test_greater_than(self):
         fs1 = FileSize(1024)
@@ -86,7 +86,7 @@ class TestFileSizeComparison:
 
         assert fs2 > fs1
         assert not (fs1 > fs2)
-        assert not (fs1 > fs1)
+        assert not (fs1 > fs1)  # noqa: PLR0124
 
     def test_less_equal(self):
         fs1 = FileSize(1024)
@@ -121,17 +121,17 @@ class TestFileSizeComparison:
         fs = FileSize(1024)
 
         # Equality with non-FileSize returns False
-        assert not (fs == 1024)
+        assert (fs == 1024) is False
         # Other comparisons with non-FileSize return NotImplemented (→ TypeError)
         assert fs != 1024
         with pytest.raises(TypeError):
-            fs < 1024
+            fs < 1024  # noqa: B015
         with pytest.raises(TypeError):
-            fs > 1024
+            fs > 1024  # noqa: B015
         with pytest.raises(TypeError):
-            fs <= 1024
+            fs <= 1024  # noqa: B015
         with pytest.raises(TypeError):
-            fs >= 1024
+            fs >= 1024  # noqa: B015
 
     def test_sorting(self):
         sizes = [

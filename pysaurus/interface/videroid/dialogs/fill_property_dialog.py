@@ -9,8 +9,8 @@ import videre
 
 
 class FillPropertyDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_eligible", "_combo", "_only_empty")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_combo", "_eligible", "_only_empty")
 
     def __init__(self, prop_types):
         self._eligible = [

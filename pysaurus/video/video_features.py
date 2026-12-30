@@ -1,5 +1,5 @@
+from collections.abc import Iterable, Sized
 from difflib import SequenceMatcher
-from typing import Iterable, Sized
 
 
 class VideoFeatures:

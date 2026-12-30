@@ -1,4 +1,5 @@
-from typing import TYPE_CHECKING, Collection, Container, cast
+from collections.abc import Collection, Container
+from typing import TYPE_CHECKING, cast
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.database.database_algorithms import DatabaseAlgorithms, FileStamp

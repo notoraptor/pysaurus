@@ -1,4 +1,5 @@
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 from PIL.Image import Image
 
@@ -83,7 +84,7 @@ class DbImageProvider(AbstractImageProvider):
         return (
             len(group),
             -max(self.videos[filename].date.time for filename in group),
-            sorted(group)[0],
+            min(group),
         )
 
 

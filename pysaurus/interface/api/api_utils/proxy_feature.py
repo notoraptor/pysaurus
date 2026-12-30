@@ -1,9 +1,14 @@
 import inspect
+from collections.abc import Callable
 from types import FunctionType
-from typing import Any, Callable
+from typing import Any
 
 import filedial
 import pyperclip
+
+
+class ProxySignatureError(Exception):
+    """A proxied method's signature could not be introspected."""
 
 
 class ProxyFeature:
@@ -22,7 +27,7 @@ class ProxyFeature:
         return self.info_signature(method, returns)
 
     def get_signature(self) -> inspect.Signature:
-        _, method, returns = self.proxy
+        _, method, _returns = self.proxy
         return inspect.signature(method)
 
     @classmethod
@@ -39,7 +44,7 @@ class ProxyFeature:
                 ret_accounted = " (ignored)"
             return f"{method.__qualname__} -> {ret_ann}" + ret_accounted
         except Exception as exc:
-            raise Exception(method) from exc
+            raise ProxySignatureError(method) from exc
 
 
 class FromDb(ProxyFeature):

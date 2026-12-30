@@ -110,7 +110,7 @@ class TestFillPropertyDialogAccept:
         dialog.only_empty_check.setChecked(True)
         dialog._on_accept()
 
-        prop, only_empty = dialog.get_result()
+        _prop, only_empty = dialog.get_result()
         assert only_empty is True
 
     def test_get_result_before_accept(self, qtbot, mixed_prop_types):
@@ -127,5 +127,5 @@ class TestFillPropertyDialogAccept:
 
         dialog._on_accept()
 
-        prop, only_empty = dialog.get_result()
+        prop, _only_empty = dialog.get_result()
         assert prop is None

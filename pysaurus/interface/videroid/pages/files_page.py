@@ -381,13 +381,13 @@ class FilesPage(Page):
         if not self._selected_files:
             self.app.window.alert("Select at least one file first.", "Open folder")
             return
-        folder = os.path.dirname(sorted(self._selected_files)[0])
+        folder = os.path.dirname(min(self._selected_files))
         try:
             if sys.platform == "win32":
-                os.startfile(folder)  # noqa: S606
+                os.startfile(folder)
             elif sys.platform == "darwin":
                 subprocess.run(["open", folder], check=False)
             else:
                 subprocess.run(["xdg-open", folder], check=False)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self.app.window.alert(f"{type(exc).__name__}: {exc}", "Open folder")

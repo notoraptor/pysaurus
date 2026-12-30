@@ -1,11 +1,11 @@
-from typing import Callable
+from collections.abc import Callable
 
 import videre
 
 
 class Pagination(videre.Row):
-    __wprops__ = {}
-    __slots__ = ("_on_change", "_page_number", "_nb_pages")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_nb_pages", "_on_change", "_page_number")
 
     def __init__(
         self, nb_pages: int, page_number: int, on_change: Callable[[int], None]

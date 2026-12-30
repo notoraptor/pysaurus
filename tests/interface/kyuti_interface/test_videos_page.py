@@ -1007,8 +1007,10 @@ class TestVideosPageReplaceWith:
         assert mock_context.copied == [(3, 4, True)]
         assert removed == [(mode, 3)]
         assert messages == [
-            f"'movie1' replaced with 'movie2' and {removed_word}: "
-            "1 property(ies), watched"
+            (
+                f"'movie1' replaced with 'movie2' and {removed_word}: "
+                "1 property(ies), watched"
+            )
         ]
 
     def test_cancelling_the_dialog_does_nothing(self, qtbot, mock_context, monkeypatch):

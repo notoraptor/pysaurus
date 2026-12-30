@@ -170,15 +170,15 @@ C'est le problème le plus fondamental. Toutes ces tentatives échouent avec
 `ValueError` :
 
 ```python
-Time('-1000-06-15', format='isot')          # ValueError
-Time('-0050-03-15T00:00:00', format='isot') # ValueError
-Time('-001000-06-15', format='isot')        # ValueError (étendu aussi)
+Time("-1000-06-15", format="isot")  # ValueError
+Time("-0050-03-15T00:00:00", format="isot")  # ValueError
+Time("-001000-06-15", format="isot")  # ValueError (étendu aussi)
 ```
 
 Il faut contourner via le Julian Day Number :
 
 ```python
-Time(1356182.5, format='jd')  # -999-01-01 (convention astronomique)
+Time(1356182.5, format="jd")  # -999-01-01 (convention astronomique)
 ```
 
 Cela élimine l'intérêt principal pour un usage avec des dates historiques
@@ -200,7 +200,7 @@ UDT n'a aucune limite dans les deux sens.
 (utc, tai, tt...), pas dans un fuseau civil.
 
 ```python
-Time('2024-06-15T10:30:00+05:00', format='isot')  # ValueError
+Time("2024-06-15T10:30:00+05:00", format="isot")  # ValueError
 ```
 
 La conversion timezone passe obligatoirement par Python `datetime` :
@@ -234,7 +234,7 @@ UDT : arithmétique entière, zéro dérive par construction.
 #### Impossible de parser les offsets UTC
 
 ```python
-Time('2024-06-15T10:30:00+05:00', format='isot')  # ValueError
+Time("2024-06-15T10:30:00+05:00", format="isot")  # ValueError
 ```
 
 Le parser ISO d'astropy n'accepte que les dates sans offset.

@@ -281,7 +281,6 @@ class Capture:
 
         def fake_exec(menu, *args, **kwargs):
             capture.snap_menu(menu, name)
-            return None
 
         return patch.object(LeftClickMenu, "exec", fake_exec)
 

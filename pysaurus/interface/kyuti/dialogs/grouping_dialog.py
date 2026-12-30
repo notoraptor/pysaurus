@@ -33,7 +33,7 @@ class GroupingDialog(QDialog):
 
     def __init__(
         self,
-        prop_types: list[PropType] = None,
+        prop_types: list[PropType] | None = None,
         current_grouping: dict | None = None,
         parent=None,
     ):

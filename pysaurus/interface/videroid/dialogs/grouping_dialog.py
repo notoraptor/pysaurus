@@ -16,8 +16,8 @@ _SORT_LABELS = ["By field value", "By video count", "By field value length"]
 
 
 class GroupingDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_options", "_field", "_sort", "_reverse", "_singletons")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_field", "_options", "_reverse", "_singletons", "_sort")
 
     def __init__(self, property_names, current=None):
         # Each option: (label, field_name, is_property).

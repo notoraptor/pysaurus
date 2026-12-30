@@ -1,6 +1,6 @@
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Iterable
 
 import ujson as json
 
@@ -22,12 +22,12 @@ class Config:
 
 class Application:
     __slots__ = (
-        "home_dir",
         "app_dir",
-        "dbs_dir",
-        "config_path",
         "config",
+        "config_path",
         "databases",
+        "dbs_dir",
+        "home_dir",
         "notifier",
     )
     app_name = "Pysaurus"
@@ -60,7 +60,7 @@ class Application:
         language.set_language(self.config.language)
 
     def get_database_names(self) -> list[str]:
-        return sorted(path.title for path in self.databases.keys())
+        return sorted(path.title for path in self.databases)
 
     @Profiler.profile_method()
     def open_database_from_name(self, name: str, update=False) -> AbstractDatabase:

@@ -62,7 +62,7 @@ def generate_video(
     duration: float,
     fps: int,
     codec: str,
-    color_seed: int = None,
+    color_seed: int | None = None,
 ) -> dict:
     """Generate a single test video file.
 
@@ -121,7 +121,7 @@ def generate_video(
 
         return {"success": True, "path": str(output_path), "size": file_size}
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         if output_path.exists():
             output_path.unlink()
         return {"success": False, "path": str(output_path), "error": str(e)}
@@ -136,7 +136,7 @@ def copy_video(source_path: Path, dest_path: Path) -> dict:
             "path": str(dest_path),
             "size": dest_path.stat().st_size,
         }
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return {"success": False, "path": str(dest_path), "error": str(e)}
 
 

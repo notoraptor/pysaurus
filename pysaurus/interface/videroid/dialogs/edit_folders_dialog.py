@@ -17,7 +17,7 @@ _FILE = "\U0001f4c4"  # 📄
 
 
 class EditFoldersDialog(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("_folders", "_list", "_message")
 
     def __init__(self, folders):

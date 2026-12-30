@@ -1,7 +1,7 @@
 """Parallelization utilities moved from pysaurus.core.parallelization (unused)."""
 
 import os
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 from pysaurus.core.parallelization import parallelize
 
@@ -9,7 +9,7 @@ CPU_COUNT = os.cpu_count() or 1
 
 
 class Job:
-    __slots__ = ("batch", "id", "args")
+    __slots__ = ("args", "batch", "id")
 
     def __init__(self, batch: list, job_id: str, args: list | None = None):
         self.batch = batch
@@ -66,10 +66,8 @@ def _dispatch_tasks(
     assert sum(job_lengths) == task_count
     cursor = 0
     jobs = []
-    job_id = 0
     job_count = len(job_lengths)
-    for job_len in job_lengths:
-        job_id += 1
+    for job_id, job_len in enumerate(job_lengths, start=1):
         jobs.append(
             Job(
                 tasks[cursor : (cursor + job_len)], f"{job_id}on{job_count}", extra_args

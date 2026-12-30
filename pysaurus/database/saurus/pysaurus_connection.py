@@ -1,6 +1,6 @@
 import inspect
 import os
-from typing import Iterable
+from collections.abc import Iterable
 
 from skullite import Skullite, SkulliteFunction
 

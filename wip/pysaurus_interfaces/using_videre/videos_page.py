@@ -30,8 +30,8 @@ from wip.pysaurus_interfaces.using_videre.videre_notifications import (
 
 
 class VideosPage(videre.Column, metaclass=OvldMC):
-    __wprops__ = {}
-    __slots__ = ("context", "status_bar", "_info_folders", "_info_selector")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_info_folders", "_info_selector", "context", "status_bar")
 
     def __init__(self, context: DatabaseContext):
         self.context = context
@@ -385,5 +385,7 @@ class VideosPage(videre.Column, metaclass=OvldMC):
         pass
 
     @Profiler.profile("videos_page")
-    def draw(self, window, width: int = None, height: int = None) -> Surface:
+    def draw(
+        self, window, width: int | None = None, height: int | None = None
+    ) -> Surface:
         return super().draw(window, width, height)

@@ -1,5 +1,6 @@
 import logging
-from typing import Any, Collection, Iterable, Sequence, cast
+from collections.abc import Collection, Iterable, Sequence
+from typing import Any, cast
 
 from searchexp.errors import ExpressionError
 

@@ -12,11 +12,12 @@ comparison use case, but does not handle superscript/subscript digits natively.
 
 import itertools
 import re
-from typing import Iterable, Self
+from collections.abc import Iterable
+from typing import Self
 
 
 class CharClass:
-    __slots__ = "char", "cls", "rank", "lower_rank"
+    __slots__ = "char", "cls", "lower_rank", "rank"
     DIGITS = "0123456789"
     SUP_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"
     SUB_DIGITS = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"
@@ -153,10 +154,7 @@ class SemanticText:
                 return True
             elif e2 is None:
                 return False
-            elif type(e1) is int:
-                return True
-            else:
-                return False
+            return type(e1) is int
         return False
 
     def __lt__(self, other):

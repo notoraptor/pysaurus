@@ -31,7 +31,7 @@ class TestNavigation:
             app.show_page("nope")
 
     def test_falls_back_to_databases_without_db(self, videroid_app):
-        app, window = videroid_app
+        app, _window = videroid_app
         app.context._api.database = None
         app.show_page("videos")  # needs a db -> falls back
         assert app._current == "databases"

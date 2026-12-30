@@ -6,7 +6,9 @@ from wip.adnoide.selection import NaturalSelection, Survival
 from wip.tools.functions import get_percent
 
 
-def create_population(life: Life, count: int, nb_args: int = None) -> list[Individual]:
+def create_population(
+    life: Life, count: int, nb_args: int | None = None
+) -> list[Individual]:
     people = []
     total = 0
     for i in range(count):
@@ -69,7 +71,7 @@ def main():
             ):
                 pass
             except RuntimeError as exc:
-                raise Exception(str(individual.protein)) from exc
+                raise Exception(str(individual.protein)) from exc  # noqa: TRY002
         if not survival:
             print("\textinction./.")
             break

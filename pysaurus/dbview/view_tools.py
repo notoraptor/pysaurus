@@ -1,4 +1,4 @@
-from typing import Iterable
+from collections.abc import Iterable
 
 from pysaurus.core.classes import ToDict
 from pysaurus.core.compare import NegativeComparator
@@ -41,13 +41,13 @@ class GroupArray(LookupArray[Group]):
 
 class GroupDef(ToDict):
     __slots__ = (
+        "_fn_reverse",
+        "_int_reverse",
+        "allow_singletons",
         "field",
         "is_property",
-        "sorting",
         "reverse",
-        "allow_singletons",
-        "_int_reverse",
-        "_fn_reverse",
+        "sorting",
     )
     __print_none__ = True
     __props__ = ("field", "is_property", "sorting", "reverse", "allow_singletons")
@@ -116,7 +116,7 @@ class GroupDef(ToDict):
 
 
 class SearchDef(ToDict):
-    __slots__ = "text", "cond"
+    __slots__ = "cond", "text"
     __print_none__ = True
     _Cond = Enumeration(("and", "or", "exact", "id"))
 

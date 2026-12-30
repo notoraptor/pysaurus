@@ -31,35 +31,32 @@ COLD_REPS = int(sys.argv[3]) if len(sys.argv) > 3 else 6
 
 
 def main() -> None:
-    with Information():
-        with StepWindow(width=1280, height=900) as win:
-            app = VideroidApp(window=win)
-            try:
-                api = app.context._api
-                api.database = api.application.open_database_from_name(DB, False)
-                app.show_page("videos")
-                win.render()
-                vp = app._pages["videos"]
+    with Information(), StepWindow(width=1280, height=900) as win:
+        app = VideroidApp(window=win)
+        try:
+            api = app.context._api
+            api.database = api.application.open_database_from_name(DB, False)
+            app.show_page("videos")
+            win.render()
+            vp = app._pages["videos"]
 
-                firsts = []
-                n = 0
-                for _ in range(COLD_REPS):
-                    vp.page_size = (
-                        SIZE  # setter rebuilds widgets -> cold per-widget docs
-                    )
-                    t0 = time.perf_counter()
-                    win.render()  # FIRST render of `SIZE` cards
-                    firsts.append((time.perf_counter() - t0) * 1000)
-                    n = len(vp._cards.controls)
+            firsts = []
+            n = 0
+            for _ in range(COLD_REPS):
+                vp.page_size = SIZE  # setter rebuilds widgets -> cold per-widget docs
+                t0 = time.perf_counter()
+                win.render()  # FIRST render of `SIZE` cards
+                firsts.append((time.perf_counter() - t0) * 1000)
+                n = len(vp._cards.controls)
 
-                ordered = sorted(firsts)
-                print(f"\n{n} cards, first render (ms), {COLD_REPS} cold cycles:")
-                print("  all   :", " ".join(f"{x:.0f}" for x in firsts))
-                print(f"  min   : {ordered[0]:.0f}")
-                print(f"  median: {statistics.median(firsts):.0f}")
-                print(f"  max   : {ordered[-1]:.0f}")
-            finally:
-                app.context.close_app()
+            ordered = sorted(firsts)
+            print(f"\n{n} cards, first render (ms), {COLD_REPS} cold cycles:")
+            print("  all   :", " ".join(f"{x:.0f}" for x in firsts))
+            print(f"  min   : {ordered[0]:.0f}")
+            print(f"  median: {statistics.median(firsts):.0f}")
+            print(f"  max   : {ordered[-1]:.0f}")
+        finally:
+            app.context.close_app()
 
 
 if __name__ == "__main__":

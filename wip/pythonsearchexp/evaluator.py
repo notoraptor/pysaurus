@@ -30,7 +30,7 @@ class ExpressionEvaluator:
     int for durations/sizes, set for collection fields).
     """
 
-    __slots__ = ("_get_attribute", "_get_property", "_date_to_timestamp")
+    __slots__ = ("_date_to_timestamp", "_get_attribute", "_get_property")
 
     def __init__(
         self,

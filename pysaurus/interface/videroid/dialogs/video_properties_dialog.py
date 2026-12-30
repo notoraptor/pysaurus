@@ -38,8 +38,8 @@ _NO_VALUE = "(no value)"
 
 
 class VideoPropertiesDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_video", "_prop_types", "_editors")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_editors", "_prop_types", "_video")
 
     def __init__(self, video, prop_types):
         self._video = video

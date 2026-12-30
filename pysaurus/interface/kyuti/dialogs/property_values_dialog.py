@@ -234,7 +234,7 @@ class PropertyValuesDialog(QDialog):
                 self.ctx.delete_property_values(self.prop_name, values)
                 self._modified = True
                 self._load_values()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self, say("Error"), say("Failed to delete values: {error}", error=e)
                 )
@@ -310,7 +310,7 @@ class PropertyValuesDialog(QDialog):
             self.ctx.replace_property_values(self.prop_name, [old_value], new_value)
             self._modified = True
             self._load_values()
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             QMessageBox.warning(
                 self, say("Error"), say("Failed to rename value: {error}", error=e)
             )
@@ -336,7 +336,7 @@ class PropertyValuesDialog(QDialog):
                 self.ctx.apply_on_prop_value(self.prop_name, modifier)
                 self._modified = True
                 self._load_values()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self,
                     say("Error"),

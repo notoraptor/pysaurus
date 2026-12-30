@@ -2,7 +2,7 @@ import logging
 import sys
 import threading
 from abc import abstractmethod
-from typing import Callable
+from collections.abc import Callable
 
 from pysaurus.core.functions import identity
 
@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class TypeValidator:
-    __slots__ = "__types", "__wrapper", "__parser"
+    __slots__ = "__parser", "__types", "__wrapper"
 
     def __init__(
         self,

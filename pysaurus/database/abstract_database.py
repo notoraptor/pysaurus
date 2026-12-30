@@ -1,7 +1,8 @@
 import enum
 import logging
 from abc import ABC, abstractmethod
-from typing import Any, Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
+from typing import Any
 
 from pysaurus.application import exceptions
 from pysaurus.core.absolute_path import AbsolutePath, PathType
@@ -58,7 +59,7 @@ class AbstractDatabase(ABC):
     - Subclass optimizations still work via delegation
     """
 
-    __slots__ = ("ways", "notifier", "in_save_context", "app_dir")
+    __slots__ = ("app_dir", "in_save_context", "notifier", "ways")
     action = Change
 
     def __init__(
@@ -351,7 +352,6 @@ class AbstractDatabase(ABC):
         Do nothing by default, as database may have automatic save.
         If your database must be manually saved, consider overriding this method.
         """
-        pass
 
     def __close__(self):
         """Close database."""

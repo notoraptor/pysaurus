@@ -1,5 +1,6 @@
 from collections import defaultdict
-from typing import Iterable, Sequence, cast
+from collections.abc import Iterable, Sequence
+from typing import cast
 
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.database.saurus.prop_type_search import prop_type_search

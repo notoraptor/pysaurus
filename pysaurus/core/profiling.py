@@ -7,7 +7,7 @@ from pysaurus.core.perf_counter import PerfCounter
 
 
 class Profiler(PerfCounter):
-    __slots__ = "_title", "_notifier", "_inline"
+    __slots__ = "_inline", "_notifier", "_title"
 
     def __init__(self, title, notifier=None, inline=False):
         self._title = title

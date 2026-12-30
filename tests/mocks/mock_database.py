@@ -238,7 +238,6 @@ class MockOps:
 
     def set_similarities_from_list(self, similarities: list) -> None:
         """Set similarity IDs from list."""
-        pass
 
     def apply_on_prop_value(self, prop_name: str, mod_name: str) -> None:
         """Apply a modifier function to property values."""
@@ -261,7 +260,6 @@ class MockOps:
 
     def set_folders(self, video_id: int, folders: list[str]) -> None:
         """Set video folders."""
-        pass
 
 
 class MockDatabase:
@@ -748,7 +746,6 @@ class MockDatabase:
 
     def refresh(self) -> None:
         """Refresh database (no-op for mock)."""
-        pass
 
     @classmethod
     def create_fresh(cls) -> "MockDatabase":

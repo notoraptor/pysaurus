@@ -11,15 +11,15 @@ from pysaurus.interface.common.common import display_geometry_text
 
 
 def _video(**overrides):
-    data = dict(
-        width=1920,
-        height=1080,
-        rotation=0,
-        sample_aspect_ratio_num=1,
-        sample_aspect_ratio_den=1,
-        display_width=1920,
-        display_height=1080,
-    )
+    data = {
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "sample_aspect_ratio_num": 1,
+        "sample_aspect_ratio_den": 1,
+        "display_width": 1920,
+        "display_height": 1080,
+    }
     data.update(overrides)
     data["has_display_geometry"] = bool(data["rotation"]) or (
         data["display_width"],

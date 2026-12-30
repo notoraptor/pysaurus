@@ -1,3 +1,3 @@
 from .udt import UDT, Timedelta, Timezone
 
-__all__ = ["Timedelta", "Timezone", "UDT"]
+__all__ = ["UDT", "Timedelta", "Timezone"]

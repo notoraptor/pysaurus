@@ -283,7 +283,7 @@ class TestFeatureAPIDatabase:
 
             # Rename back
             api.__run_feature__("rename_video", video_id, old_title)
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             # If file doesn't exist, that's OK for this interface test
             pass
 
@@ -514,7 +514,7 @@ class TestFeatureAPIDatabase:
         except (KeyError, AssertionError) as exc:
             print(exc)
             # Expected if videos don't exist or are in wrong state
-            raise exc
+            raise
 
     # === Database configuration ===
 
@@ -531,9 +531,7 @@ class TestFeatureAPIDatabase:
 
         # Verify
         folders_after = list(db.get_folders())
-        assert set(f.path for f in folders_after) == set(
-            f.path for f in current_folders
-        )
+        assert {f.path for f in folders_after} == {f.path for f in current_folders}
 
     def test_database_settings_round_trip(self, feature_api_with_db):
         """Settings go through the API and clear with the property they name."""
@@ -639,17 +637,17 @@ class TestFeatureAPIProvider:
         # Test various classifier operations
         try:
             api.__run_feature__("classifier_select_group", 0)
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass  # OK if no groups
 
         try:
             api.__run_feature__("classifier_back")
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass  # OK if at root
 
         try:
             api.__run_feature__("classifier_reverse")
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass  # OK if operation not applicable
 
     def test_apply_on_view(self, feature_api_with_db):

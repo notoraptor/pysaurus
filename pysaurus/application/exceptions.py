@@ -69,8 +69,6 @@ class InvalidSavedSearch(PysaurusError):
 class NoTitleProperty(PysaurusError):
     """No multiple string property is configured to stack titles into."""
 
-    pass
-
 
 class PathAlreadyExists(PysaurusError):
     pass
@@ -124,8 +122,6 @@ class UniquePropertyMergeConflict(PysaurusError):
     corrupting it, so the move is refused. Args: a list of
     (from_id, to_id, property_name, dst_values, src_values) tuples.
     """
-
-    pass
 
 
 class InvalidPropertyValue(PysaurusError):

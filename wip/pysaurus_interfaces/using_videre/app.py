@@ -1,5 +1,6 @@
 # ruff: noqa: F811
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import videre
 from ovld import OvldMC

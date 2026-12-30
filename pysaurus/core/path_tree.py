@@ -20,7 +20,7 @@ def _pieces(path: AbsolutePath) -> list[str]:
 
 
 class PathTreeNode:
-    __slots__ = "name", "children", "termination"
+    __slots__ = "children", "name", "termination"
 
     def __init__(self, name: str):
         self.name = name

@@ -4,8 +4,8 @@ import bisect
 import inspect
 import re
 import types
-from collections.abc import Callable
-from typing import Any, Collection, Sequence
+from collections.abc import Callable, Collection, Sequence
+from typing import Any
 
 REGEX_NUMBER = re.compile(r"([0-9]+)")
 REGEX_ATTRIBUTE = re.compile(r"^[a-z][a-zA-Z0-9_]*$")

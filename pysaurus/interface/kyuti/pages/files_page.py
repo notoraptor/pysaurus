@@ -101,10 +101,10 @@ class _FileTableModel(QAbstractTableModel):
     def file_at(self, row: int) -> FileInfo | None:
         return self._visible[row] if 0 <= row < len(self._visible) else None
 
-    def rowCount(self, parent=QModelIndex()) -> int:
+    def rowCount(self, parent=QModelIndex()) -> int:  # noqa: B008
         return 0 if parent.isValid() else len(self._visible)
 
-    def columnCount(self, parent=QModelIndex()) -> int:
+    def columnCount(self, parent=QModelIndex()) -> int:  # noqa: B008
         return len(self.HEADERS)
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):

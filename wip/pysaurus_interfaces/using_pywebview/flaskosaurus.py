@@ -29,7 +29,7 @@ def verify_token(function):
         if token == webview.token:
             return function(*args, **kwargs)
         else:
-            raise Exception("Authentication error")
+            raise Exception("Authentication error")  # noqa: TRY002
 
     return wrapper
 

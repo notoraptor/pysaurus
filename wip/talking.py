@@ -2,11 +2,12 @@ import dataclasses
 import json
 import socket
 import threading
+from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
 from multiprocessing.connection import Client, Listener
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 
 def get_random_unused_port():

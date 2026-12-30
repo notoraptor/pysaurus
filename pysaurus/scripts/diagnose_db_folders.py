@@ -83,7 +83,8 @@ def _format_bucket(by_ext):
     ]
     rows.sort(key=lambda t: (-t[2], t[0]))
     return [
-        dict(extension=ext or "(none)", count=c, size=FileSize(s)) for ext, c, s in rows
+        {"extension": ext or "(none)", "count": c, "size": FileSize(s)}
+        for ext, c, s in rows
     ]
 
 

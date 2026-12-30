@@ -13,12 +13,12 @@ logger = logging.getLogger(__name__)
 
 class DatabaseLoaded(Notification):
     __slots__ = (
-        "entries",
         "discarded",
-        "unreadable_not_found",
-        "unreadable_found",
-        "readable_not_found",
+        "entries",
         "readable_found_without_thumbnails",
+        "readable_not_found",
+        "unreadable_found",
+        "unreadable_not_found",
         "valid",
     )
     __slot_sorter__ = list
@@ -57,7 +57,7 @@ class DatabaseToSaveContext:
     __slots__ = ("database",)
 
     def __init__(self, database):
-        self.database: "AbstractDatabase" = database
+        self.database: AbstractDatabase = database
 
     def __enter__(self):
         self.database.in_save_context = True

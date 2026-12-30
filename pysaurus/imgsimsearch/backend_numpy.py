@@ -108,7 +108,6 @@ def shift_right(arr, fill_value=np.inf):
     return result
 
 
-#
 def shift_bottom_left(arr, fill_value=np.inf):
     result = np.empty_like(arr)
     result[-1] = fill_value
@@ -196,7 +195,7 @@ def compare_faster(p1: NumpyMiniature, p2: NumpyMiniature, maximum_distance_scor
 
 
 class SimilarityComparator:
-    __slots__ = ("max_dst_score", "limit")
+    __slots__ = ("limit", "max_dst_score")
 
     def __init__(self, limit, width, height):
         self.limit = limit

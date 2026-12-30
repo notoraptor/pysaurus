@@ -4,10 +4,12 @@ import logging
 import math
 from typing import Any
 
+logger = logging.getLogger(__name__)
+
 try:
     from annoy import AnnoyIndex
 except ImportError as exc:
-    logging.exception("annoy not available", exc_info=exc)
+    logger.exception("annoy not available", exc_info=exc)
     # raise Exception("annoy not available") from exc
 
 from pysaurus.core.profiling import Profiler

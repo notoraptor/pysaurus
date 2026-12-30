@@ -1,4 +1,5 @@
-from typing import Any, Callable, Self
+from collections.abc import Callable
+from typing import Any, Self
 
 from searchexp import (
     DateLiteral,
@@ -13,7 +14,7 @@ from wip.pythonsearchexp.evaluator import ExpressionEvaluator
 
 
 class PythonSearchExp:
-    __slots__ = ["_parser", "_evaluator", "_ir_cache"]
+    __slots__ = ["_evaluator", "_ir_cache", "_parser"]
 
     def __init__(
         self,

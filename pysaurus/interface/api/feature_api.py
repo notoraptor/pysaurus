@@ -24,12 +24,12 @@ from pysaurus.video.database_context import DatabaseContext
 
 class FeatureAPI:
     __slots__ = (
-        "notifier",
+        "_constants",
+        "_proxies",
         "application",
         "database",
+        "notifier",
         "view",
-        "_proxies",
-        "_constants",
     )
 
     def __init__(self, notifier):

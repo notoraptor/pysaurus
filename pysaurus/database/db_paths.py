@@ -1,7 +1,7 @@
 import logging
 import os
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from typing import Iterable
 
 from pysaurus.application import exceptions
 from pysaurus.core import functions
@@ -25,10 +25,9 @@ class DatabasePaths:
         for basename in basenames:
             self.add_path(basename)
 
-    def __iter__(self) -> Iterable[tuple[str, AbsolutePath]]:
+    def __iter__(self) -> Iterator[tuple[str, AbsolutePath]]:
         yield ".", self.db_folder
-        for key, value in self.paths.items():
-            yield key, value
+        yield from self.paths.items()
 
     def add_path(self, basename: Basename) -> AbsolutePath:
         name = basename.name

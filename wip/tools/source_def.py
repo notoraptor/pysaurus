@@ -1,8 +1,8 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 
 class SourceFlag:
-    __slots__ = ("flag", "children")
+    __slots__ = ("children", "flag")
 
     def __init__(self, flag: str):
         self.flag = flag

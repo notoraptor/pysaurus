@@ -36,7 +36,7 @@ class _Clickable(ControlLayout):
     emits enter/exit along the whole owner lineage, not just the owner).
     """
 
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("_on_click", "_on_hover")
     __capture_mouse__ = True
 
@@ -338,8 +338,8 @@ def _attributes(
 
 
 class VideoCard(videre.Container):
-    __wprops__ = {}
-    __slots__ = ("_video", "_page", "_selected", "_hovered")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_hovered", "_page", "_selected", "_video")
     __capture_mouse__ = True
 
     def __init__(

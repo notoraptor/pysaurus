@@ -320,7 +320,7 @@ class PropertiesPage(Page):
             definition = [v.strip() for v in self._enum.value.split(",") if v.strip()]
         try:
             self.context.create_prop_type(name, prop_type, definition, multiple)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self._feedback.text = f"Failed to create property: {exc}"
             return
         self._reset_form()

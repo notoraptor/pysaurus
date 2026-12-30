@@ -52,7 +52,7 @@ class TestGetMountPoint:
         result = ap.get_mount_point()
         # The mount point must be a prefix of the path
         standard = ap.standard_path
-        assert standard.startswith(result) or standard.startswith(result.rstrip(os.sep))
+        assert standard.startswith((result, result.rstrip(os.sep)))
 
     def test_current_directory(self):
         ap = AbsolutePath(".")

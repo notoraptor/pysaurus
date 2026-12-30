@@ -80,7 +80,7 @@ def open_video(filename: str):
         return av.open(filename)
     except UnicodeDecodeError:
         logger.debug("Opening with metadata encoding latin-1")
-        return av.open(filename, metadata_encoding="latin-1")
+        return av.open(filename, metadata_encoding="latin-1")  # ty: ignore[no-matching-overload]
 
 
 class PythonVideoRaptor:
@@ -93,7 +93,7 @@ class PythonVideoRaptor:
         container = None
         try:
             container = open_video(filename.path)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             ret.error_info = cls._exc_to_err(exc)
         else:
             if task.need_info:
@@ -103,14 +103,14 @@ class PythonVideoRaptor:
                     ret.info = cls._get_info_from_container(
                         container, filename.path, read_rotation=not task.thumb_path
                     )
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     ret.error_info = cls._exc_to_err(exc)
             if task.thumb_path and not ret.error_info:
                 try:
                     ret.thumbnail, rotation = cls._thumb_from_container(
                         container, task.thumb_path
                     )
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     traceback.print_tb(exc.__traceback__)
                     print(f"{type(exc).__name__}:", exc, file=sys.stderr)
                     ret.error_thumbnail = cls._exc_to_err(exc, ERROR_SAVE_THUMBNAIL)

@@ -49,7 +49,7 @@ def say(text: str, **placeholders) -> str:
     if translation is not text:
         try:
             return translation.format(**placeholders)
-        except Exception:
+        except Exception:  # noqa: BLE001
             # Whatever way the translation data is malformed (KeyError,
             # TypeError on {x[0]}, AttributeError on {x.y}, ...), fall back
             # to the English source rather than crashing the caller.

@@ -23,7 +23,7 @@ class KyutiAPI(GuiAPI):
     - Overridden _run_thread() to catch and transfer exceptions to main thread
     """
 
-    __slots__ = ("_qt_notification_callback", "_exception_callback")
+    __slots__ = ("_exception_callback", "_qt_notification_callback")
 
     def __init__(self):
         super().__init__()
@@ -53,7 +53,7 @@ class KyutiAPI(GuiAPI):
         def wrapper():
             try:
                 function(*args, **kwargs)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 if self._exception_callback:
                     self._exception_callback(exc)
 

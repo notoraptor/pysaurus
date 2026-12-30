@@ -1,7 +1,7 @@
 import multiprocessing
 import sys
 import threading
-from typing import Callable
+from collections.abc import Callable
 
 from pysaurus.core.console_notification_printer import ConsoleNotificationPrinter
 from pysaurus.core.datestring import Date
@@ -21,7 +21,7 @@ class _InformationNotifier(AbstractNotifier):
 
 
 class Information:
-    __slots__ = ("_manager", "_queue", "_thread", "_callback", "_initialized")
+    __slots__ = ("_callback", "_initialized", "_manager", "_queue", "_thread")
     __default__ = None
 
     def __new__(cls, *args, **kwargs):

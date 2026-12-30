@@ -11,8 +11,8 @@ import videre
 
 
 class MoveValuesDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_targets", "_values", "_selected", "_list", "_target", "_concat")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_concat", "_list", "_selected", "_target", "_targets", "_values")
 
     def __init__(self, context, source_prop):
         data = context.get_property_values(source_prop.name)  # {video_id: [values]}

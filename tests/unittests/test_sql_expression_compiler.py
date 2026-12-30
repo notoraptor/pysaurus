@@ -208,7 +208,7 @@ class TestLen:
         assert params == [2]
 
     def test_len_errors(self):
-        sql, params = _compile("len(errors) == 0")
+        sql, _params = _compile("len(errors) == 0")
         assert "SELECT COUNT(*)" in sql
         assert "video_error" in sql
 
@@ -220,17 +220,17 @@ class TestLen:
 
 class TestLogical:
     def test_and(self):
-        sql, params = _compile("found and readable")
+        sql, _params = _compile("found and readable")
         assert "AND" in sql
         assert "v.found" in sql
         assert "v.readable" in sql
 
     def test_or(self):
-        sql, params = _compile("found or readable")
+        sql, _params = _compile("found or readable")
         assert "OR" in sql
 
     def test_xor(self):
-        sql, params = _compile("found xor watched")
+        sql, _params = _compile("found xor watched")
         assert "AND NOT" in sql
         assert "OR" in sql
 
@@ -259,7 +259,7 @@ class TestDates:
         assert len(params) == 1
 
     def test_date_added_is_its_own_field(self):
-        sql, params = _compile("date_added > 2024-03-15")
+        sql, _params = _compile("date_added > 2024-03-15")
         assert sql == "v.date_added > ?"
 
 
@@ -285,7 +285,7 @@ class TestProperties:
         assert params == ["favorite", "1"]
 
     def test_property_bool_is_false(self):
-        sql, params = _compile("`favorite` is False")
+        _sql, params = _compile("`favorite` is False")
         assert params == ["favorite", "0"]
 
     def test_property_set_in(self):
@@ -305,7 +305,7 @@ class TestProperties:
         assert params == ["note", "hello"]
 
     def test_property_str_not_contains(self):
-        sql, params = _compile('"hello" not in `note`')
+        sql, _params = _compile('"hello" not in `note`')
         assert "NOT EXISTS" in sql
         assert "INSTR" in sql
 
@@ -331,7 +331,7 @@ class TestComplex:
         assert "eng" in params
 
     def test_mixed_attributes_and_properties(self):
-        sql, params = _compile("width > 1080 and `rating` >= 5")
+        sql, _params = _compile("width > 1080 and `rating` >= 5")
         assert "v.width > ?" in sql
         assert "EXISTS" in sql
         assert "CAST(vpv.property_value AS INTEGER)" in sql

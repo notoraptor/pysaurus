@@ -1,10 +1,9 @@
-from typing import Any, Callable, Generic, Iterable, TypeVar
+from collections.abc import Callable, Iterable
+from typing import Any
 
-T = TypeVar("T")
 
-
-class LookupArray(Generic[T]):
-    __slots__ = "__type", "__content", "__table", "__key_fn"
+class LookupArray[T]:
+    __slots__ = "__content", "__key_fn", "__table", "__type"
 
     def __init__(
         self,

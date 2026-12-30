@@ -3,7 +3,11 @@ import shutil
 
 import pytest
 
-from pysaurus.application.exceptions import DatabaseAlreadyExists, InvalidDatabaseName
+from pysaurus.application.exceptions import (
+    DatabaseAlreadyExists,
+    InvalidDatabaseName,
+    PysaurusError,
+)
 from pysaurus.core.absolute_path import AbsolutePath
 from pysaurus.database.db_paths import Basename, DatabasePaths
 from pysaurus.database.saurus.pysaurus_collection import PysaurusCollection
@@ -235,5 +239,5 @@ class TestDatabaseRename:
         assert disk_db.get_database_folder() == old_folder
 
     def test_rename_dot_prefix_raises(self, disk_db):
-        with pytest.raises(Exception):
+        with pytest.raises(PysaurusError):
             disk_db.rename(".hidden")

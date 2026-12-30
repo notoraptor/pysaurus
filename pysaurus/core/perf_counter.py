@@ -2,7 +2,7 @@ import time
 
 
 class PerfCounter:
-    __slots__ = ("_ns_start", "_ns_end")
+    __slots__ = ("_ns_end", "_ns_start")
 
     def __init__(self):
         self._ns_start = self._ns_end = 0

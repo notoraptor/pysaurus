@@ -67,7 +67,7 @@ class Backend:
                 message = json.dumps(message, indent=2)
 
             print(f"JS Log: {message}")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"Error handling JS log: {e}")
 
 

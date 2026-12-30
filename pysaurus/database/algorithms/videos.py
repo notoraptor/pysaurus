@@ -1,6 +1,6 @@
 import os
+from collections.abc import Iterable
 from itertools import zip_longest
-from typing import Iterable
 
 from pysaurus.core import notifications
 from pysaurus.core.absolute_path import AbsolutePath

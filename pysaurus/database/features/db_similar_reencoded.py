@@ -82,11 +82,7 @@ class DbSimilarReencoded:
     def _sortable_group(
         group: set[str], video_map: dict[str, VideoPattern]
     ) -> tuple[int, float, str]:
-        return (
-            len(group),
-            -max(video_map[f].date.time for f in group),
-            sorted(group)[0],
-        )
+        return (len(group), -max(video_map[f].date.time for f in group), min(group))
 
     @staticmethod
     def _titles_match(v1: VideoPattern, v2: VideoPattern) -> bool:

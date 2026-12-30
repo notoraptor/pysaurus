@@ -296,8 +296,10 @@ class SqlExpressionCompiler:
         if node.op == "xor":
             # (A AND NOT B) OR (NOT A AND B)
             return (
-                f"(({left_sql}) AND NOT ({right_sql})) "
-                f"OR (NOT ({left_sql}) AND ({right_sql}))",
+                (
+                    f"(({left_sql}) AND NOT ({right_sql})) "
+                    f"OR (NOT ({left_sql}) AND ({right_sql}))"
+                ),
                 left_p + right_p + left_p + right_p,
             )
         sql_op = node.op.upper()
@@ -316,16 +318,20 @@ class SqlExpressionCompiler:
                 m = SET_FIELD_MAP[arg.name]
                 filt = f" AND {m.extra_filter}" if m.extra_filter else ""
                 return (
-                    f"(SELECT COUNT(*) FROM {m.table} "
-                    f"WHERE video_id = v.video_id{filt})",
+                    (
+                        f"(SELECT COUNT(*) FROM {m.table} "
+                        f"WHERE video_id = v.video_id{filt})"
+                    ),
                     [],
                 )
             # len(property_set)
             if arg.source == "property":
                 return (
-                    "(SELECT COUNT(*) FROM video_property_value vpv "
-                    "JOIN property p ON vpv.property_id = p.property_id "
-                    "WHERE vpv.video_id = v.video_id AND p.name = ?)",
+                    (
+                        "(SELECT COUNT(*) FROM video_property_value vpv "
+                        "JOIN property p ON vpv.property_id = p.property_id "
+                        "WHERE vpv.video_id = v.video_id AND p.name = ?)"
+                    ),
                     [arg.name],
                 )
             # len(string_attribute)
@@ -342,9 +348,11 @@ class SqlExpressionCompiler:
         filt = f" AND {m.extra_filter}" if m.extra_filter else ""
         prefix = "NOT " if negated else ""
         return (
-            f"{prefix}EXISTS ("
-            f"SELECT 1 FROM {m.table} "
-            f"WHERE video_id = v.video_id{filt} AND {m.column} = ?)",
+            (
+                f"{prefix}EXISTS ("
+                f"SELECT 1 FROM {m.table} "
+                f"WHERE video_id = v.video_id{filt} AND {m.column} = ?)"
+            ),
             left_p,
         )
 
@@ -366,22 +374,26 @@ class SqlExpressionCompiler:
         _, other_p = self._compile(other)
         sql_op = "=" if op == "==" else ("!=" if op == "!=" else op)
         return (
-            "EXISTS ("
-            "SELECT 1 FROM video_property_value vpv "
-            "JOIN property p ON vpv.property_id = p.property_id "
-            f"WHERE vpv.video_id = v.video_id AND p.name = ? "
-            f"AND {cast_expr} {sql_op} ?)",
+            (
+                "EXISTS ("
+                "SELECT 1 FROM video_property_value vpv "
+                "JOIN property p ON vpv.property_id = p.property_id "
+                f"WHERE vpv.video_id = v.video_id AND p.name = ? "
+                f"AND {cast_expr} {sql_op} ?)"
+            ),
             [field.name] + other_p,
         )
 
     def _property_bool_exists(self, name: str, value: bool) -> SqlFragment:
         self._get_property(name)  # validate
         return (
-            "EXISTS ("
-            "SELECT 1 FROM video_property_value vpv "
-            "JOIN property p ON vpv.property_id = p.property_id "
-            "WHERE vpv.video_id = v.video_id AND p.name = ? "
-            "AND vpv.property_value = ?)",
+            (
+                "EXISTS ("
+                "SELECT 1 FROM video_property_value vpv "
+                "JOIN property p ON vpv.property_id = p.property_id "
+                "WHERE vpv.video_id = v.video_id AND p.name = ? "
+                "AND vpv.property_value = ?)"
+            ),
             [name, str(int(value))],
         )
 
@@ -392,11 +404,13 @@ class SqlExpressionCompiler:
         _, left_p = self._compile(left)
         prefix = "NOT " if negated else ""
         return (
-            f"{prefix}EXISTS ("
-            "SELECT 1 FROM video_property_value vpv "
-            "JOIN property p ON vpv.property_id = p.property_id "
-            "WHERE vpv.video_id = v.video_id AND p.name = ? "
-            "AND vpv.property_value = ?)",
+            (
+                f"{prefix}EXISTS ("
+                "SELECT 1 FROM video_property_value vpv "
+                "JOIN property p ON vpv.property_id = p.property_id "
+                "WHERE vpv.video_id = v.video_id AND p.name = ? "
+                "AND vpv.property_value = ?)"
+            ),
             [prop_name] + left_p,
         )
 
@@ -407,11 +421,13 @@ class SqlExpressionCompiler:
         _, left_p = self._compile(left)
         prefix = "NOT " if negated else ""
         return (
-            f"{prefix}EXISTS ("
-            "SELECT 1 FROM video_property_value vpv "
-            "JOIN property p ON vpv.property_id = p.property_id "
-            "WHERE vpv.video_id = v.video_id AND p.name = ? "
-            "AND INSTR(vpv.property_value, ?) > 0)",
+            (
+                f"{prefix}EXISTS ("
+                "SELECT 1 FROM video_property_value vpv "
+                "JOIN property p ON vpv.property_id = p.property_id "
+                "WHERE vpv.video_id = v.video_id AND p.name = ? "
+                "AND INSTR(vpv.property_value, ?) > 0)"
+            ),
             [prop_name] + left_p,
         )
 

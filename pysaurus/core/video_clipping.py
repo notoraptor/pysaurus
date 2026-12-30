@@ -18,10 +18,8 @@ class VideoClipping:
         duration = float(in_stream.duration * in_stream.time_base)
 
         time_end: float = time_start + clip_seconds
-        if time_start > duration:
-            time_start = duration
-        if time_end > duration:
-            time_end = duration
+        time_start = min(time_start, duration)
+        time_end = min(time_end, duration)
         if time_start - time_end == 0:
             input_container.close()
             raise core_exceptions.ZeroLengthError()
@@ -34,9 +32,9 @@ class VideoClipping:
 
         output_container = av.open(output_name, mode="w")
         out_stream = output_container.add_stream("h264", rate=in_stream.average_rate)
-        out_stream.width = in_stream.codec_context.width
-        out_stream.height = in_stream.codec_context.height
-        out_stream.pix_fmt = "yuv420p"
+        out_stream.cctx.width = in_stream.codec_context.width
+        out_stream.cctx.height = in_stream.codec_context.height
+        out_stream.cctx.pix_fmt = "yuv420p"
 
         input_container.seek(int(time_start / av.time_base), backward=True)
         for frame in input_container.decode(in_stream):

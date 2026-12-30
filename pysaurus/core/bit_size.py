@@ -1,4 +1,5 @@
 import math
+from typing import ClassVar
 
 
 class BitSize:
@@ -7,10 +8,10 @@ class BitSize:
     MEGA_BITS = KILO_BITS * 1000
     GIGA_BITS = MEGA_BITS * 1000
     TERA_BITS = GIGA_BITS * 1000
-    BASES = [BITS, KILO_BITS, MEGA_BITS, GIGA_BITS, TERA_BITS]
-    NAMES = ["b", "kb", "Mb", "Gb", "Tb"]
+    BASES: ClassVar[list[int]] = [BITS, KILO_BITS, MEGA_BITS, GIGA_BITS, TERA_BITS]
+    NAMES: ClassVar[list[str]] = ["b", "kb", "Mb", "Gb", "Tb"]
 
-    __slots__ = ("__raw", "__neg", "__size", "__base")
+    __slots__ = ("__base", "__neg", "__raw", "__size")
 
     def __init__(self, size: int):
         raw = size

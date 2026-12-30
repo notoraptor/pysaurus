@@ -2,8 +2,8 @@
 bar / page selector) and backend wiring."""
 
 import logging
+from collections.abc import Callable
 from datetime import datetime
-from typing import Callable
 
 import videre
 from videre import Window
@@ -184,8 +184,7 @@ class VideroidApp:
         if db_name not in self._log_file_initialized:
             with open(log_file, "a", encoding="utf-8") as file:
                 file.write("\n")
-                for line in self._session_log[:-1]:
-                    file.write(line + "\n")
+                file.writelines(line + "\n" for line in self._session_log[:-1])
             self._log_file_initialized.add(db_name)
         with open(log_file, "a", encoding="utf-8") as file:
             file.write(entry + "\n")

@@ -28,8 +28,10 @@ def _legacy_db(path: Path) -> Path:
     db.modify("INSERT INTO property (name, type, multiple) VALUES ('p', 'str', 0)")
     for statement in (
         _COLLECTION_V8,
-        "INSERT INTO collection_v8"
-        " SELECT collection_id, name, 8, date_updated FROM collection",
+        (
+            "INSERT INTO collection_v8"
+            " SELECT collection_id, name, 8, date_updated FROM collection"
+        ),
         "DROP TABLE collection",
         "ALTER TABLE collection_v8 RENAME TO collection",
     ):

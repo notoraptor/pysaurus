@@ -8,9 +8,10 @@ def main():
     print(logging.getLevelName(logging.root.level))
     logging.basicConfig(level=logging.DEBUG)
     print(logging.getLevelName(logging.root.level))
-    logging.debug("hello")
-    logging.info("hello")
-    logging.warning("hello")
+    # Root-logger calls are the point of this demo script.
+    logging.debug("hello")  # noqa: LOG015
+    logging.info("hello")  # noqa: LOG015
+    logging.warning("hello")  # noqa: LOG015
 
     PrettyLogging.debug("Hello", "world", 12)
     PrettyLogging.debug("hello")

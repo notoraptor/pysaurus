@@ -308,7 +308,7 @@ class VideosPage(QWidget):
         self._selected_video_ids = {v.video_id for v in self._videos}
         self._update_selection_display()
 
-    def _toggle_show_only_selected(self, checked: bool = None):
+    def _toggle_show_only_selected(self, checked: bool | None = None):
         """Toggle between showing all videos and showing only selected."""
         if checked is None:
             checked = not self._show_only_selected
@@ -463,7 +463,7 @@ class VideosPage(QWidget):
                 say("Playlist opened: {filename}", filename=filename), 5000
             )
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             QMessageBox.critical(
                 self,
                 say("Error Creating Playlist"),
@@ -1951,7 +1951,7 @@ class VideosPage(QWidget):
         if ok and new_title and new_title != current_title:
             try:
                 self.ctx.rename_video(video_id, new_title)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(self, say("Rename Failed"), str(e))
 
     def _dismiss_similarity(self, video_id: int, field: str = "similarity_id"):
@@ -2342,7 +2342,7 @@ class VideosPage(QWidget):
             else:
                 self.ctx.delete_video_entry(src_video_id)
                 removed = say("removed from database")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             QMessageBox.warning(
                 self,
                 say("Error"),
@@ -2659,7 +2659,7 @@ class VideosPage(QWidget):
                 self.status_message_requested.emit(
                     say("'{title}' moved to trash", title=video.title), 5000
                 )
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self, say("Error"), say("Failed to move to trash: {error}", error=e)
                 )
@@ -2686,7 +2686,7 @@ class VideosPage(QWidget):
                 self.status_message_requested.emit(
                     say("'{title}' permanently deleted", title=video.title), 5000
                 )
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.warning(
                     self, say("Error"), say("Failed to delete: {error}", error=e)
                 )

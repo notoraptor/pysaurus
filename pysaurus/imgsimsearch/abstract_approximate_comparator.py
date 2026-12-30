@@ -7,7 +7,7 @@ from pysaurus.imgsimsearch.abstract_image_provider import AbstractImageProvider
 
 
 class AbstractApproximateComparator(ABC):
-    __slots__ = ("vectors", "vector_size", "notifier", "indices_to_compare")
+    __slots__ = ("indices_to_compare", "notifier", "vector_size", "vectors")
     DIM = 16
     SIZE = (DIM, DIM)
     WEIGHT_LENGTH = 8

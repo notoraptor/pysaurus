@@ -349,7 +349,7 @@ class DatabasesPage(QWidget):
         for i in range(self.sources_list.count()):
             text = self.sources_list.item(i).text()
             # Remove emoji prefix
-            if text.startswith("📁 ") or text.startswith("📄 "):
+            if text.startswith(("📁 ", "📄 ")):
                 paths.add(self._normalize_path(text[2:].strip()))
             else:
                 paths.add(self._normalize_path(text))
@@ -413,7 +413,7 @@ class DatabasesPage(QWidget):
         for i in range(self.sources_list.count()):
             text = self.sources_list.item(i).text()
             # Remove the emoji prefix
-            if text.startswith("📁 ") or text.startswith("📄 "):
+            if text.startswith(("📁 ", "📄 ")):
                 sources.append(text[2:].strip())
             else:
                 sources.append(text)

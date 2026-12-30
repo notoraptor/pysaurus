@@ -1,4 +1,5 @@
-from typing import Any, Iterable, Self
+from collections.abc import Iterable
+from typing import Any, Self
 
 from pysaurus.core import functions
 from pysaurus.database.saurus.sql_utils import FieldQuery
@@ -63,7 +64,7 @@ def search_to_sql(search: SearchDef) -> tuple[str, list[str]]:
 
 
 class GroupCount:
-    __slots__ = ("value", "count")
+    __slots__ = ("count", "value")
 
     def __init__(self, value: tuple | None, count: int):
         self.value = value

@@ -14,7 +14,7 @@ def gcd(a: int, b: int) -> int:
 
 
 class Fraction:
-    __slots__ = "sign", "num", "den"
+    __slots__ = "den", "num", "sign"
 
     def __init__(self, a: int, b: int = 1):
         if b == 0:

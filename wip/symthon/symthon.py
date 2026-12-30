@@ -1,6 +1,7 @@
 import operator
 from abc import ABC, abstractmethod
-from typing import Any, Self, Sequence
+from collections.abc import Sequence
+from typing import Any, Self
 
 from wip.tools import functions
 
@@ -202,7 +203,7 @@ class _Expression(Variable):
 
 
 class Function(_Expression):
-    __slots__ = ("_function", "_args", "_kwargs")
+    __slots__ = ("_args", "_function", "_kwargs")
 
     def __init__(self, function, *args, **kwargs):
         super().__init__()
@@ -309,7 +310,7 @@ class Block(_Expression):
 
 
 class If(_Expression):
-    __slots__ = ("_condition", "_block")
+    __slots__ = ("_block", "_condition")
 
     def __init__(self, condition: Variable, block: Sequence[_Expression]):
         super().__init__()
@@ -342,7 +343,7 @@ class Elif(If):
 
 
 class Else(_Expression):
-    __slots__ = ("_from_if", "_block")
+    __slots__ = ("_block", "_from_if")
 
     def __init__(self, from_if: If, block: Sequence[_Expression]):
         super().__init__()
@@ -367,7 +368,7 @@ class _Loop(_Expression):
 
 
 class For(_Loop):
-    __slots__ = ("_statement", "_iterable", "_block", "_parse_data")
+    __slots__ = ("_block", "_iterable", "_parse_data", "_statement")
 
     def __init__(
         self,
@@ -410,7 +411,7 @@ class For(_Loop):
 
 
 class _ForElse(_Expression):
-    __slots__ = ("_for", "_block")
+    __slots__ = ("_block", "_for")
 
     def __init__(self, from_for: _Loop, block: Sequence[_Expression]):
         super().__init__()
@@ -439,7 +440,7 @@ class Break(_Expression):
 
 
 class While(_Loop):
-    __slots__ = ("_condition", "_block")
+    __slots__ = ("_block", "_condition")
 
     def __init__(self, condition: Variable, block: Sequence[_Expression]):
         super().__init__()
@@ -465,7 +466,7 @@ class While(_Loop):
 
 
 class With(_Expression):
-    __slots__ = ("_expr", "_as", "_block")
+    __slots__ = ("_as", "_block", "_expr")
 
     def __init__(
         self,
@@ -495,7 +496,7 @@ class With(_Expression):
 
 
 class Condition(_Expression):
-    __slots__ = ["_condition", "_if_true", "_if_false"]
+    __slots__ = ["_condition", "_if_false", "_if_true"]
 
     def __init__(self, condition: Variable, if_true: Variable, if_false: Variable):
         super().__init__()
@@ -533,7 +534,7 @@ class Lambda(metaclass=MetaLambda):
                 assert isinstance(arguments, tuple)
                 for argument in arguments:
                     assert isinstance(argument, Reference)
-            if len(set(arg.name for arg in arguments)) != len(arguments):
+            if len({arg.name for arg in arguments}) != len(arguments):
                 raise RuntimeError("Duplicate argument name")
 
         self._arguments: tuple[Reference, ...] | None = arguments

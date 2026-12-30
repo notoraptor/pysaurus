@@ -13,8 +13,8 @@ later.
 """
 
 import io
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from typing import Callable, Iterator
 from unittest.mock import patch
 
 import pytest

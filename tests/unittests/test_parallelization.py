@@ -59,7 +59,7 @@ class TestParallelizeWithoutNotifier:
 
 class TestParallelizeWithNotifier:
     def test_progress_step_1_sends_per_task_notifications(self):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         results = list(
             parallelize(_square, [10, 20, 30], notifier=notifier, kind="items")
         )
@@ -80,7 +80,7 @@ class TestParallelizeWithNotifier:
         assert len(channels) == 3
 
     def test_progress_step_gt_1_sends_stepped_notifications(self):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         tasks = list(range(109))
         results = list(
             parallelize(
@@ -98,7 +98,7 @@ class TestParallelizeWithNotifier:
         assert steps[2].step == 109
 
     def test_progress_step_exact_multiple(self):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         tasks = list(range(200))
         results = list(
             parallelize(
@@ -115,7 +115,7 @@ class TestParallelizeWithNotifier:
         assert steps[2].step == 200
 
     def test_progress_step_larger_than_total(self):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         results = list(
             parallelize(
                 _square, [1, 2, 3], notifier=notifier, kind="items", progress_step=100
@@ -130,7 +130,7 @@ class TestParallelizeWithNotifier:
         assert steps[1].step == 3
 
     def test_empty_tasks_with_notifier(self):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         results = list(
             parallelize(_square, [], notifier=notifier, kind="items", progress_step=10)
         )
@@ -144,7 +144,7 @@ class TestParallelizeWithCollector:
     NotificationCollector (i.e. the assert in collect() does not fire)."""
 
     def _run_and_collect(self, tasks, progress_step=1):
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         results = list(
             parallelize(
                 _square,
@@ -183,7 +183,7 @@ class TestParallelizeWithCollector:
         """Verify that with progress_step > 1, step values are monotonically
         increasing — guaranteeing that each reported step truly reflects
         the number of completed tasks."""
-        manager, notifier = _make_notifier()
+        _manager, notifier = _make_notifier()
         list(
             parallelize(
                 _square,

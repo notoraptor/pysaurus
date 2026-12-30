@@ -5,7 +5,7 @@ from wip.pysaurus_interfaces.using_videre.path_set_view import PathSetView
 
 
 class DialogRenameDatabase(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("_entry",)
 
     def __init__(self, old_name: str):
@@ -27,7 +27,7 @@ class DialogRenameDatabase(videre.Column):
 
 
 class DialogEditDatabaseFolders(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("_view",)
 
     def __init__(self, paths: list[AbsolutePath], title=""):

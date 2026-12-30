@@ -4,8 +4,8 @@ Main window for PySide6 interface.
 Central window with QStackedWidget for page navigation.
 """
 
+from collections.abc import Callable
 from datetime import datetime
-from typing import Callable
 
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QTextCursor
@@ -436,7 +436,6 @@ class MainWindow(QMainWindow):
 
     def _on_notification(self, notification):
         """Handle generic notifications (logged separately, not displayed in status bar)."""
-        pass
 
     def _on_state_changed(self):
         """Refresh the active page when backend state changes."""
@@ -492,8 +491,9 @@ class MainWindow(QMainWindow):
         if db_name not in self._log_file_initialized:
             with open(log_file, "a", encoding="utf-8") as f:
                 f.write("\n")
-                for header_line in self._session_log[:-1]:  # All but the last entry
-                    f.write(header_line + "\n")
+                f.writelines(
+                    header_line + "\n" for header_line in self._session_log[:-1]
+                )
             self._log_file_initialized.add(db_name)
 
         # Append the entry
@@ -730,7 +730,7 @@ class MainWindow(QMainWindow):
                 self.status_bar.showMessage(
                     say("Database renamed to '{name}'", name=new_name), 3000
                 )
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.critical(
                     self,
                     say("Rename Failed"),
@@ -749,32 +749,31 @@ class MainWindow(QMainWindow):
             folders=current_folders, database_name=db_name, parent=self
         )
 
-        if new_folders is not None:
-            # Check if folders actually changed
-            if set(new_folders) != set(current_folders):
-                try:
-                    self.ctx.set_database_folders(new_folders)
-                    self.status_bar.showMessage(say("Folders updated"), 3000)
+        # Check if folders actually changed
+        if new_folders is not None and set(new_folders) != set(current_folders):
+            try:
+                self.ctx.set_database_folders(new_folders)
+                self.status_bar.showMessage(say("Folders updated"), 3000)
 
-                    # Ask if user wants to update the database
-                    reply = QMessageBox.question(
-                        self,
-                        say("Update Database"),
-                        say(
-                            "Folders have been updated.\n\n"
-                            "Do you want to scan for new videos now?"
-                        ),
-                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                        QMessageBox.StandardButton.Yes,
-                    )
-                    if reply == QMessageBox.StandardButton.Yes:
-                        self._on_update_database()
-                except Exception as e:
-                    QMessageBox.critical(
-                        self,
-                        say("Update Failed"),
-                        say("Failed to update folders:\n{error}", error=e),
-                    )
+                # Ask if user wants to update the database
+                reply = QMessageBox.question(
+                    self,
+                    say("Update Database"),
+                    say(
+                        "Folders have been updated.\n\n"
+                        "Do you want to scan for new videos now?"
+                    ),
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.Yes,
+                )
+                if reply == QMessageBox.StandardButton.Yes:
+                    self._on_update_database()
+            except Exception as e:  # noqa: BLE001
+                QMessageBox.critical(
+                    self,
+                    say("Update Failed"),
+                    say("Failed to update folders:\n{error}", error=e),
+                )
 
     def _on_database_settings(self):
         """Handle database settings action."""
@@ -795,7 +794,7 @@ class MainWindow(QMainWindow):
             try:
                 self.ctx.set_database_settings(new_settings)
                 self.status_bar.showMessage(say("Database settings updated"), 3000)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 QMessageBox.critical(
                     self,
                     say("Update Failed"),

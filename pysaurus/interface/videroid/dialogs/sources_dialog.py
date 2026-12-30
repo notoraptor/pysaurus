@@ -27,7 +27,7 @@ _VALID = "readable.found.with_thumbnails"
 
 
 class SourcesDialog(videre.Column):
-    __wprops__ = {}
+    __wprops__ = {}  # noqa: RUF012
     __slots__ = ("_checkboxes", "_expression", "_tabs")
 
     def __init__(self, current_sources=None, current_expression=None):

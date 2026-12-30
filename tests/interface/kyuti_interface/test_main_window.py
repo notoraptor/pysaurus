@@ -5,6 +5,8 @@ Tests page navigation, menu state, session logging,
 process page management, and state change handling.
 """
 
+from typing import ClassVar
+
 import pytest
 from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtGui import QCloseEvent
@@ -103,7 +105,7 @@ class QMockAppContext(QObject):
         pass
 
     _source_expression: str | None = None
-    _saved_searches: list[SavedSearch] = []
+    _saved_searches: ClassVar[list[SavedSearch]] = []
 
     def get_source_expression(self) -> str | None:
         return self._source_expression

@@ -2,9 +2,9 @@ import base64
 import os
 import platform
 import sys
+from collections.abc import Iterator, Sequence
 from html.parser import HTMLParser
 from io import BytesIO
-from typing import Iterator, Sequence
 
 from PIL import Image
 
@@ -26,7 +26,7 @@ class HTMLStripper(HTMLParser):
 
     def __init__(self):
         """Constructor"""
-        super(HTMLStripper, self).__init__(convert_charrefs=True)
+        super().__init__(convert_charrefs=True)
         self.fed = []
 
     def handle_data(self, data):
@@ -254,7 +254,7 @@ class ImageUtils:
             )
         # x in [1; width - 2], y in [1; height - 2]
         remaining_size = (width - 2) * (height - 2)
-        for index in range(0, remaining_size):
+        for index in range(remaining_size):
             x = index % (width - 2) + 1
             y = index // (width - 2) + 1
             yield (

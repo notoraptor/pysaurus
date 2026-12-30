@@ -1,4 +1,4 @@
-from typing import Sequence
+from collections.abc import Sequence
 
 from pysaurus.core.constants import VIDEO_DEFAULT_SORTING
 from pysaurus.video.video_constants import VIDEO_FLAGS

@@ -1,6 +1,7 @@
 import sys
 from abc import ABC, abstractmethod
-from typing import Any, Iterable, Sized
+from collections.abc import Iterable, Sized
+from typing import Any
 
 from pysaurus.core.duration import Duration
 from pysaurus.core.functions import camel_case_to_snake_case
@@ -9,7 +10,7 @@ from pysaurus.core.perf_counter import PerfCounter
 
 
 class JobToDo(Notification):
-    __slots__ = "name", "total", "title"
+    __slots__ = "name", "title", "total"
 
     def __init__(self, name: str, total: int, title: str | None = None):
         self.name = name
@@ -18,7 +19,7 @@ class JobToDo(Notification):
 
 
 class JobStep(Notification):
-    __slots__ = "name", "channel", "step", "total", "title"
+    __slots__ = "channel", "name", "step", "title", "total"
     __slot_sorter__ = list
 
     def __init__(
@@ -59,7 +60,7 @@ def _compute_job_title(title, description, expectation, total, kind):
 
 
 class JobProgressDisplay:
-    __slots__ = "job_to_do", "channels"
+    __slots__ = "channels", "job_to_do"
 
     def __init__(self, job_to_do: JobToDo):
         self.job_to_do = job_to_do
@@ -93,7 +94,7 @@ class JobProgressDisplay:
 
 
 class NotificationCollector:
-    __slots__ = ("progressions", "profiles", "nb_notifications", "views")
+    __slots__ = ("nb_notifications", "profiles", "progressions", "views")
 
     def __init__(self):
         self.profiles: dict[str, int] = {}

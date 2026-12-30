@@ -2,7 +2,7 @@
 Modal window hosting a ProcessPage for a single operation.
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 from PySide6.QtWidgets import QDialog, QVBoxLayout
 

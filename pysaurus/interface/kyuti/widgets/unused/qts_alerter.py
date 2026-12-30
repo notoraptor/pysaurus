@@ -6,7 +6,7 @@ from pysaurus.application.exceptions import PysaurusError
 
 
 class QtsAlerter:
-    __slots__ = ("widget", "description", "exc_types")
+    __slots__ = ("description", "exc_types", "widget")
 
     def __init__(self, widget, description="", exc_types=(Exception,)):
         self.widget = widget

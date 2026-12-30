@@ -1,5 +1,6 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
+from typing import ClassVar
 
 from wip.adnoide.adnoide import (
     CODON_TO_FUNCTION,
@@ -21,10 +22,10 @@ from wip.adnoide.dna_errors import (
 
 
 class UtilsOld:
-    ARG_NAMES = list("xyzabcdefghijklmnopqrstuvw")
+    ARG_NAMES: ClassVar[list[str]] = list("xyzabcdefghijklmnopqrstuvw")
     assert len(ARG_NAMES) == 26
 
-    UID_ENCODER = {
+    UID_ENCODER: ClassVar[dict] = {
         **{c: ord(c) - ord("a") + 1 for c in ARG_NAMES},
         "_": 89,
         **{str(i): 90 + i for i in range(10)},

@@ -176,7 +176,7 @@ class TestMoveValuesDialogAccept:
 
         dialog._on_accept()
 
-        values, target_prop, concatenate = dialog.get_result()
+        values, _target_prop, concatenate = dialog.get_result()
         assert len(values) == 2
         assert concatenate is True
 

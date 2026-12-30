@@ -30,13 +30,13 @@ def parse_duration(text: str) -> "Duration | None":
 
 
 class Duration:
-    __slots__ = ("d", "h", "m", "s", "u", "t", "sign")
+    __slots__ = ("d", "h", "m", "s", "sign", "t", "u")
     S = 1_000_000
     M = 60_000_000
     H = 3600_000_000
     D = 86_400_000_000
 
-    def __init__(self, microseconds: int | float):
+    def __init__(self, microseconds: float):
         # Extract sign
         self.sign = -1 if microseconds < 0 else 1
         # Round absolute value of microseconds to an integer
@@ -97,11 +97,11 @@ class Duration:
         return ("-" if self.sign < 0 else "") + ":".join(view)
 
     @classmethod
-    def from_seconds(cls, seconds: int | float) -> Self:
+    def from_seconds(cls, seconds: float) -> Self:
         return cls(seconds * 1_000_000)
 
     @classmethod
-    def from_minutes(cls, minutes: int | float) -> Self:
+    def from_minutes(cls, minutes: float) -> Self:
         return cls(minutes * 60_000_000)
 
     @classmethod

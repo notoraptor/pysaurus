@@ -15,8 +15,8 @@ from pysaurus.properties.property_value_modifier import PropertyValueModifier
 
 
 class PropertyValuesDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_context", "_prop", "_list", "_stats", "_prompt", "_selected")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_context", "_list", "_prompt", "_prop", "_selected", "_stats")
 
     def __init__(self, context, prop_name: str):
         self._context = context

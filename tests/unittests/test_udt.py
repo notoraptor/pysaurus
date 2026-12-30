@@ -1,4 +1,5 @@
 import pickle
+from datetime import UTC as DT_UTC
 from datetime import datetime, timedelta
 from datetime import timezone as dt_timezone
 
@@ -118,13 +119,13 @@ class TestTimezoneComparison:
 
     def test_ordering_with_other_type_raises(self):
         with pytest.raises(TypeError):
-            Timezone(hours=5) < 42  # type: ignore[operator]
+            Timezone(hours=5) < 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            Timezone(hours=5) > 42  # type: ignore[operator]
+            Timezone(hours=5) > 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            Timezone(hours=5) <= 42  # type: ignore[operator]
+            Timezone(hours=5) <= 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            Timezone(hours=5) >= 42  # type: ignore[operator]
+            Timezone(hours=5) >= 42  # type: ignore[operator]  # noqa: B015
 
 
 class TestTimezoneHashRepr:
@@ -546,7 +547,7 @@ class TestUDTTimestamp:
 
     def test_positive_timestamp(self):
         u = UDT(2024, 1, 1, 0, 0, 0, 0, UTC)
-        expected = datetime(2024, 1, 1, tzinfo=dt_timezone.utc).timestamp()
+        expected = datetime(2024, 1, 1, tzinfo=DT_UTC).timestamp()
         assert u.timestamp() == expected
 
     def test_negative_timestamp(self):
@@ -593,7 +594,7 @@ class TestUDTFromTimestamp:
 
 class TestUDTDatetime:
     def test_from_datetime(self):
-        dt = datetime(2024, 6, 15, 10, 30, 45, 123456, dt_timezone.utc)
+        dt = datetime(2024, 6, 15, 10, 30, 45, 123456, DT_UTC)
         u = UDT.from_datetime(dt)
         assert u.year == 2024
         assert u.month == 6
@@ -631,7 +632,7 @@ class TestUDTDatetime:
             u.to_datetime()
 
     def test_roundtrip(self):
-        dt = datetime(2024, 6, 15, 10, 30, 45, 123456, dt_timezone.utc)
+        dt = datetime(2024, 6, 15, 10, 30, 45, 123456, DT_UTC)
         restored = UDT.from_datetime(dt).to_datetime()
         assert dt == restored
 
@@ -837,7 +838,7 @@ class TestUDTComparison:
 
     def test_le(self):
         a = UDT(2024, 6, 15, 10, 0, 0, 0, UTC)
-        assert a <= a
+        assert a <= a  # noqa: PLR0124
         assert a <= UDT(2024, 6, 15, 11, 0, 0, 0, UTC)
 
     def test_gt(self):
@@ -847,7 +848,7 @@ class TestUDTComparison:
 
     def test_ge(self):
         a = UDT(2024, 6, 15, 10, 0, 0, 0, UTC)
-        assert a >= a
+        assert a >= a  # noqa: PLR0124
         assert UDT(2024, 6, 15, 11, 0, 0, 0, UTC) >= a
 
     def test_lt_cross_timezone(self):
@@ -863,13 +864,13 @@ class TestUDTComparison:
     def test_ordering_with_other_type_raises(self):
         u = UDT(2024, 1, 1, tzinfo=UTC)
         with pytest.raises(TypeError):
-            u < 42  # type: ignore[operator]
+            u < 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            u > 42  # type: ignore[operator]
+            u > 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            u <= 42  # type: ignore[operator]
+            u <= 42  # type: ignore[operator]  # noqa: B015
         with pytest.raises(TypeError):
-            u >= 42  # type: ignore[operator]
+            u >= 42  # type: ignore[operator]  # noqa: B015
 
 
 class TestUDTHash:

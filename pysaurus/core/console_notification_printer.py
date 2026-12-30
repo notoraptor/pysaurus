@@ -38,7 +38,7 @@ class ConsoleJobProgress(JobProgressDisplay):
 
 
 class ConsoleNotificationPrinter(NotificationCollector):
-    __slots__ = ("progressions", "profiles", "nb_notifications")
+    __slots__ = ("nb_notifications", "profiles", "progressions")
 
     def _display_notification(self, notification: Notification):
         print(notification)

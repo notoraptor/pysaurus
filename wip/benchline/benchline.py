@@ -56,7 +56,7 @@ class Benchline:
         dates = [record["timestamp"] for record in self.benchmarks]
         durations = [record["microseconds"] for record in self.benchmarks]
 
-        fig, ax = plt.subplots()
+        _fig, ax = plt.subplots()
         ax.plot(dates, durations, marker="o", linestyle="-")
         plt.title(self.title)
         plt.xlabel("Timestamp (sec)")

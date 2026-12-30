@@ -7,7 +7,7 @@ from pysaurus.core.profiling import Profiler
 
 
 class JsonBackup:
-    __slots__ = ("path", "notifier")
+    __slots__ = ("notifier", "path")
 
     def __init__(self, path: PathType, notifier):
         self.path = AbsolutePath.ensure(path)

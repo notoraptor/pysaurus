@@ -1,4 +1,4 @@
-from typing import Callable, Iterable
+from collections.abc import Callable, Iterable
 
 from wip.adnoide.adnoide import FUNCTIONS, Life, Protein
 from wip.adnoide.dna_errors import ConstantProteinError
@@ -20,7 +20,7 @@ def find(callback: Callable[[Protein], None]):
             callback(protein)
             print(f"[step {iteration}] success")
             break
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             print(f"[error/step {iteration}]", type(exc).__name__, exc)
             continue
     assert seq_gen.dna_to_protein(protein.gene) == protein

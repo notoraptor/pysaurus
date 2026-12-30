@@ -14,8 +14,8 @@ from pysaurus.video.video_sorting import VideoSorting
 
 
 class SortingDialog(videre.Column):
-    __wprops__ = {}
-    __slots__ = ("_criteria", "_list", "_dropdown", "_title_to_name")
+    __wprops__ = {}  # noqa: RUF012
+    __slots__ = ("_criteria", "_dropdown", "_list", "_title_to_name")
 
     def __init__(self, sorting: list[str]):
         self._criteria: list[list] = [

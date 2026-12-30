@@ -562,7 +562,7 @@ def main():
         # Cleanup temp directory
         try:
             shutil.rmtree(temp_base, ignore_errors=True)
-        except Exception:
+        except Exception:  # noqa: BLE001
             print(f"Warning: Could not fully clean up {temp_base}")
 
     # ==========================================================================

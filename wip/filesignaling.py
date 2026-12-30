@@ -2,8 +2,9 @@ import inspect
 import json
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from filelock import SoftFileLock
 
@@ -91,9 +92,11 @@ class _FileMonitoring:
     def notify(cls, message: Any):
         # Ue a file lock to write in signaling file
         # Set timeout to -1 to block until signaling file is available
-        with SoftFileLock(cls.__lock_path__, timeout=-1):
-            with open(cls.__file_path__, mode="a", encoding="utf-8") as f:
-                f.write(json.dumps(message, default=cls._serialize) + "\n")
+        with (
+            SoftFileLock(cls.__lock_path__, timeout=-1),
+            open(cls.__file_path__, mode="a", encoding="utf-8") as f,
+        ):
+            f.write(json.dumps(message, default=cls._serialize) + "\n")
 
     @classmethod
     def _serialize(cls, message: Any) -> Any:

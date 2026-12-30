@@ -274,7 +274,7 @@ class AppContext(QObject):
         except OSError:
             # Partial failure inside the batch; identify survivors below.
             pass
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             catastrophic_error = f"{type(exc).__name__}: {exc}"
 
         ok = 0
@@ -716,7 +716,7 @@ class AppContext(QObject):
             self._api.open_random_video(open_video=True)
             self.state_changed.emit()
             return self._view.search.text
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
     # =========================================================================

@@ -237,8 +237,7 @@ def pretty_quote(text: Any) -> str:
     for mark_left, mark_right in Uniconst.QUOTATION_MARKS:
         if mark_left not in text and mark_right not in text:
             return f"{mark_left}{text}{mark_right}"
-    else:
-        return repr(text)
+    return repr(text)
 
 
 def pretty_grouping(grouping: GroupDef) -> str:

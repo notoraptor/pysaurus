@@ -64,51 +64,48 @@ wrap(PygameRenderer, "render_drawer", "raster")
 
 
 def main() -> None:
-    with Information():
-        with StepWindow(width=1280, height=900) as win:
-            app = VideroidApp(window=win)
-            try:
-                api = app.context._api
-                api.database = api.application.open_database_from_name(DB, False)
-                app.show_page("videos")
-                win.render()
-                vp = app._pages["videos"]
+    with Information(), StepWindow(width=1280, height=900) as win:
+        app = VideroidApp(window=win)
+        try:
+            api = app.context._api
+            api.database = api.application.open_database_from_name(DB, False)
+            app.show_page("videos")
+            win.render()
+            vp = app._pages["videos"]
 
+            print(
+                f"shape seam = Text.{SHAPE_METH}, median of {COLD_REPS} cold cycles\n"
+            )
+            print(
+                f"{'cards':>6} {'first ms':>9} {'shape ms':>9} {'paint ms':>9} "
+                f"{'raster ms':>10} {'other ms':>9}"
+            )
+            print("-" * 56)
+            for size in SIZES:
+                firsts, shapes, paints, rasters, others = [], [], [], [], []
+                n = 0
+                for _ in range(COLD_REPS):
+                    vp.page_size = size  # setter resets page + reloads (cold rebuild)
+                    stats.clear()
+                    t0 = time.perf_counter()
+                    win.render()
+                    total = time.perf_counter() - t0
+                    n = len(vp._cards.controls)
+                    shape = stats["shape"][1]
+                    text_draw = stats["text_draw"][1]
+                    raster = stats["raster"][1]
+                    firsts.append(total * 1000)
+                    shapes.append(shape * 1000)
+                    paints.append((text_draw - shape) * 1000)
+                    rasters.append(raster * 1000)
+                    others.append((total - raster - text_draw) * 1000)
+                m = statistics.median
                 print(
-                    f"shape seam = Text.{SHAPE_METH}, median of {COLD_REPS} cold cycles\n"
+                    f"{n:>6} {m(firsts):>9.0f} {m(shapes):>9.0f} {m(paints):>9.0f} "
+                    f"{m(rasters):>10.1f} {m(others):>9.0f}"
                 )
-                print(
-                    f"{'cards':>6} {'first ms':>9} {'shape ms':>9} {'paint ms':>9} "
-                    f"{'raster ms':>10} {'other ms':>9}"
-                )
-                print("-" * 56)
-                for size in SIZES:
-                    firsts, shapes, paints, rasters, others = [], [], [], [], []
-                    n = 0
-                    for _ in range(COLD_REPS):
-                        vp.page_size = (
-                            size  # setter resets page + reloads (cold rebuild)
-                        )
-                        stats.clear()
-                        t0 = time.perf_counter()
-                        win.render()
-                        total = time.perf_counter() - t0
-                        n = len(vp._cards.controls)
-                        shape = stats["shape"][1]
-                        text_draw = stats["text_draw"][1]
-                        raster = stats["raster"][1]
-                        firsts.append(total * 1000)
-                        shapes.append(shape * 1000)
-                        paints.append((text_draw - shape) * 1000)
-                        rasters.append(raster * 1000)
-                        others.append((total - raster - text_draw) * 1000)
-                    m = statistics.median
-                    print(
-                        f"{n:>6} {m(firsts):>9.0f} {m(shapes):>9.0f} {m(paints):>9.0f} "
-                        f"{m(rasters):>10.1f} {m(others):>9.0f}"
-                    )
-            finally:
-                app.context.close_app()
+        finally:
+            app.context.close_app()
 
 
 if __name__ == "__main__":
